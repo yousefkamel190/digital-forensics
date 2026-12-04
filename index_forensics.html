@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yousef Kamel | Digital Forensics Portfolio</title>
+<meta name="description" content="Digital Forensics portfolio: NICE competency mapping, lab design, incident investigation, NIST SP 800-88 media sanitization. Includes working forensic tools.">
+<style>
+:root{--bg:#070b10;--p:#0d141c;--p2:#121c27;--b:#1e2d3d;--t:#d7e3ee;--m:#7f93a7;--a:#00e5a8;--a2:#3aa0ff;--w:#ffb454}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(800px 500px at 80% -10%,#00e5a81a,transparent),radial-gradient(700px 500px at -10% 30%,#3aa0ff14,transparent);pointer-events:none;z-index:-1}
+a{color:var(--a2)}code,.mono{font-family:ui-monospace,Consolas,monospace}
+nav{position:sticky;top:0;background:#070b10e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--b);z-index:10}
+nav div{max-width:1100px;margin:auto;display:flex;gap:20px;padding:12px 20px;align-items:center;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--a);margin-right:auto;font-family:ui-monospace,monospace}nav a{color:var(--m);text-decoration:none;font-size:14px}nav a:hover{color:var(--a)}
+section,header{max-width:1100px;margin:auto;padding:70px 20px}
+header{padding-top:110px}
+.tag{display:inline-block;color:var(--a);border:1px solid #00e5a855;background:#00e5a811;padding:4px 12px;border-radius:99px;font-size:13px;font-family:ui-monospace,monospace}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:20px 0}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:32px;margin:0 0 8px}h2:before{content:"// ";color:var(--a);font-family:ui-monospace,monospace}
+.lead{color:var(--m);max-width:680px;font-size:18px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;background:var(--a);color:#00281d;font-weight:700;text-decoration:none;margin:18px 10px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.o{background:none;color:var(--t);border:1px solid var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:22px;transition:.2s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card h3{margin:6px 0}.card p{color:var(--m);margin:0;font-size:15px}
+.n{color:var(--a);font-family:ui-monospace,monospace;font-size:13px}
+.term{background:#05080c;border:1px solid var(--b);border-radius:12px;padding:18px;font-family:ui-monospace,monospace;font-size:14px;margin-top:28px;min-height:150px;color:#9fe9d0}
+.term .c{color:var(--m)}.cur{display:inline-block;width:8px;height:15px;background:var(--a);vertical-align:middle;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.tabs button{background:var(--p);color:var(--m);border:1px solid var(--b);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+.tabs button.on{color:#00281d;background:var(--a);border-color:var(--a);font-weight:700}
+.pane{display:none;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:26px;margin-top:12px}.pane.on{display:block}
+.pane h3{margin-top:0}.pane ul{padding-left:20px;color:var(--m)}.pane li{margin:4px 0}
+.pills span{display:inline-block;background:var(--p2);border:1px solid var(--b);padding:3px 11px;border-radius:99px;font-size:13px;margin:3px 4px 3px 0;color:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--b)}th{color:var(--a);font-weight:600}td{color:var(--m)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:28px}
+input,select,textarea{width:100%;background:#05080c;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:10px;font:inherit;margin:6px 0}
+label{font-size:13px;color:var(--m)}
+.out{background:#05080c;border:1px dashed var(--b);border-radius:8px;padding:12px;word-break:break-all;font-family:ui-monospace,monospace;font-size:13px;color:var(--a);min-height:44px;margin-top:8px}
+.drop{border:2px dashed var(--b);border-radius:10px;padding:26px;text-align:center;color:var(--m);cursor:pointer}.drop.h{border-color:var(--a);color:var(--a)}
+.ok{color:var(--a)}.bad{color:#ff6b6b}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.flow div{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px 16px;font-size:14px}.flow i{color:var(--a);font-style:normal}
+.flow div.act{border-color:var(--a);color:var(--a)}
+.note{border-left:3px solid var(--w);background:#ffb45411;padding:10px 14px;border-radius:0 8px 8px 0;color:#e8c99a;font-size:14px;margin-top:16px}
+footer{text-align:center;color:var(--m);padding:40px 20px;border-top:1px solid var(--b);font-size:14px}
+.rv{opacity:0;transform:translateY(20px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media print{nav,.btn{display:none}body{background:#fff;color:#000}}
+</style></head><body>
+<nav><div><b>YK@forensics:~$</b><a href="#about">About</a><a href="#activities">Activities</a><a href="#lab">Live Lab</a><a href="#method">Methodology</a><a href="#contact">Contact</a></div></nav>
+
+<header>
+<span class="tag">Digital Forensics · Cybersecurity Undergraduate</span>
+<h1>Evidence first.<br><span>Facts over assumptions.</span></h1>
+<p class="lead">I'm Yousef Kamel, a cybersecurity student. This portfolio documents my Digital Forensics coursework: workforce competency analysis, laboratory design, incident investigation and secure media sanitization. It also includes working forensic utilities you can use right here.</p>
+<a class="btn" href="#lab">Try the live lab</a><a class="btn o" href="#activities">View activities</a>
+<div class="term" id="term"></div>
+</header>
+
+<section id="about" class="rv">
+<h2>About</h2>
+<p class="lead">Student in a cybersecurity program, focused on penetration testing and digital forensics. Holder of Cisco CCNA, plus NTI certificates in Introduction to Cybersecurity and Ethical Hacking.</p>
+<div class="grid">
+<div class="card"><span class="n">01</span><h3>Preserve</h3><p>Never alter the original. Work on verified copies, record hashes, keep chain of custody.</p></div>
+<div class="card"><span class="n">02</span><h3>Analyze</h3><p>Reproducible procedures, documented commands, results compared to expectations.</p></div>
+<div class="card"><span class="n">03</span><h3>Distinguish</h3><p>Verified facts, third-party reports, assumptions, and unavailable evidence are kept separate.</p></div>
+<div class="card"><span class="n">04</span><h3>Report</h3><p>Standards-based, evidence-backed reports with stated limitations.</p></div>
+</div>
+<div class="pills" style="margin-top:22px"><span>Autopsy</span><span>FTK Imager</span><span>The Sleuth Kit</span><span>Volatility</span><span>Wireshark</span><span>SIFT Workstation</span><span>NICE Framework</span><span>NIST SP 800-88</span></div>
+</section>
+
+<section id="activities" class="rv">
+<h2>Coursework Activities</h2>
+<p class="lead">Four structured activities from the Digital Forensics Student Activity Handbook. Select one.</p>
+<div class="tabs" id="tabs"><button class="on" data-t="0">1 · NICE Workforce</button><button data-t="1">2 · Lab Design</button><button data-t="2">3 · Incident Investigation</button><button data-t="3">4 · Media Sanitization</button></div>
+
+<div class="pane on" id="p0"><h3>Digital Forensics Workforce: NICE Framework</h3>
+<p style="color:var(--m)">Analyze the NIST NICE Workforce Framework to identify forensic work roles, extract Knowledge, Skills and Tasks (KSTs), and evaluate competency gaps.</p>
+<div class="pills"><span>Research</span><span>Competency analysis</span><span>Individual</span></div>
+<h4>Approach</h4><ul><li>Identify at least three work roles, verified against the official framework.</li><li>Extract actual KST statements rather than assuming them.</li><li>Build a role-to-KST competency mapping matrix.</li><li>Run a gap analysis: entry-level essentials, lab-dependent skills, evidence-integrity and admissibility competencies.</li></ul>
+<h4>Deliverables</h4><ul><li>Competency matrix and responsibilities table</li><li>Gap analysis, 5 to 7 page report, slide deck</li></ul>
+<p><a href="https://www.nist.gov/itl/applied-cybersecurity/nice" target="_blank" rel="noopener">NIST NICE Workforce Framework →</a></p></div>
+
+<div class="pane" id="p1"><h3>Digital Forensics Laboratory Instruction</h3>
+<p style="color:var(--m)">Design, implement and validate a reproducible forensic lab for one chosen topic: disk, memory, Windows artifacts, network, email or mobile.</p>
+<div class="pills"><span>Lab design</span><span>Team</span><span>Intermediate to advanced</span></div>
+<div class="flow"><div>Scenario</div><i>→</i><div>Requirements</div><i>→</i><div>Procedure</div><i>→</i><div>Implement</div><i>→</i><div>Peer validation</div><i>→</i><div class="act">Revise</div></div>
+<table><tr><th>Tool</th><th>Used for</th></tr><tr><td>Autopsy / Sleuth Kit</td><td>Disk and file system analysis</td></tr><tr><td>FTK Imager</td><td>Image acquisition</td></tr><tr><td>Volatility</td><td>Memory forensics</td></tr><tr><td>Wireshark</td><td>Network traffic</td></tr><tr><td>Eric Zimmerman's tools</td><td>Windows artifacts</td></tr><tr><td>SIFT Workstation</td><td>Examination environment</td></tr></table>
+<p><a href="https://www.sleuthkit.org/" target="_blank" rel="noopener">The Sleuth Kit</a> · <a href="https://www.autopsy.com/" target="_blank" rel="noopener">Autopsy</a> · <a href="https://www.sans.org/tools/sift-workstation/" target="_blank" rel="noopener">SIFT</a></p></div>
+
+<div class="pane" id="p2"><h3>Investigation of Advertisements Displayed in 6th of October District</h3>
+<p style="color:var(--m)">Case-based investigation from a forensic investigator's perspective: gather public information, identify evidence sources, plan acquisition, reconstruct a timeline, and test hypotheses.</p>
+<div class="pills"><span>Incident investigation</span><span>Team</span><span>Advanced</span></div>
+<h4>Candidate hypotheses (not conclusions)</h4>
+<table><tr><th>Hypothesis</th><th>Evidence to examine</th></tr><tr><td>Compromised CMS / ad management platform</td><td>Audit logs, user activity</td></tr><tr><td>Credential compromise</td><td>Authentication records</td></tr><tr><td>Compromised display controller</td><td>Controller logs and configuration</td></tr><tr><td>Insider activity or operational error</td><td>Change records, CCTV, access logs</td></tr></table>
+<div class="note">The original brief gives no date, technical details or confirmed cause. Facts must come from reliable sources, and no hypothesis is declared confirmed without forensic evidence. Use the Source Register and Chain of Custody tools below for this case.</div></div>
+
+<div class="pane" id="p3"><h3>Storage Media Sanitization: NIST SP 800-88</h3>
+<p style="color:var(--m)">Apply NIST SP 800-88 media sanitization guidance: Clear, Purge or Destroy, with verification and documentation. Try the decision helper in the Live Lab.</p>
+<div class="pills"><span>Data sanitization</span><span>NIST SP 800-88</span></div>
+<table><tr><th>Method</th><th>Idea</th></tr><tr><td>Clear</td><td>Logical techniques against simple, non-invasive recovery</td></tr><tr><td>Purge</td><td>Physical or logical techniques that make recovery infeasible even with lab techniques</td></tr><tr><td>Destroy</td><td>Render the media unusable, followed by verification</td></tr></table>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/88/r1/final" target="_blank" rel="noopener">NIST SP 800-88 →</a></p></div>
+</section>
+
+<section id="lab" class="rv">
+<h2>Live Forensic Lab</h2>
+<p class="lead">Working tools, running entirely in your browser. Nothing you load is uploaded anywhere.</p>
+<div class="lab">
+<div class="card"><span class="n">TOOL 01</span><h3>File hash verifier</h3>
+<div class="drop" id="drop">Drop a file here or click to choose<input type="file" id="fi" hidden></div>
+<div class="out" id="hout">SHA-256 will appear here</div>
+<label>Expected hash (optional, to verify integrity)</label><input id="exp" placeholder="paste expected SHA-256"><div id="hres" style="min-height:22px"></div></div>
+
+<div class="card"><span class="n">TOOL 02</span><h3>Text hash</h3>
+<textarea id="tx" rows="3" placeholder="Type text. Change one character and watch the hash change."></textarea>
+<select id="alg"><option>SHA-256</option><option>SHA-1</option><option>SHA-512</option></select>
+<div class="out" id="tout"></div></div>
+
+<div class="card"><span class="n">TOOL 03</span><h3>Chain of custody log</h3>
+<input id="c1" placeholder="Evidence ID (e.g. E-001)"><input id="c2" placeholder="Description"><input id="c3" placeholder="From → To"><input id="c4" placeholder="Purpose / hash">
+<button class="btn" id="cadd" style="margin-top:6px">Add entry (UTC timestamp)</button><button class="btn o" id="cclr" style="margin-top:6px">Clear</button>
+<table id="ctab"></table></div>
+
+<div class="card"><span class="n">TOOL 04</span><h3>Timeline builder</h3>
+<input id="t1" type="datetime-local"><input id="t2" placeholder="Event"><input id="t3" placeholder="Source ID (e.g. S01)">
+<select id="t4"><option>High</option><option>Medium</option><option>Low</option></select>
+<button class="btn" id="tadd" style="margin-top:6px">Add (auto-sorted)</button><button class="btn o" id="tclr" style="margin-top:6px">Clear</button>
+<table id="ttab"></table></div>
+
+<div class="card"><span class="n">TOOL 05</span><h3>NIST 800-88 sanitization helper</h3>
+<label>Media</label><select id="s1"><option value="hdd">Magnetic HDD</option><option value="ssd">SSD / flash / USB</option><option value="mob">Phone / mobile device</option><option value="opt">Optical disc / tape</option></select>
+<label>Data sensitivity</label><select id="s2"><option value="low">Low</option><option value="mod">Moderate</option><option value="high">High</option></select>
+<label>Will the media leave your control?</label><select id="s3"><option value="n">No, reused internally</option><option value="y">Yes, leaving the organization</option></select>
+<div class="out" id="sout" style="color:var(--t)"></div>
+<div class="note">Simplified teaching aid. Always follow the full standard and your organization's policy.</div></div>
+</div>
+</section>
+
+<section id="method" class="rv">
+<h2>Methodology</h2>
+<div class="flow"><div>Identify</div><i>→</i><div>Preserve</div><i>→</i><div>Acquire + hash</div><i>→</i><div>Examine</div><i>→</i><div>Analyze</div><i>→</i><div>Report</div></div>
+<div class="grid"><div class="card"><h3>Integrity</h3><p>Hash before and after. Work on copies. Write blockers for physical media.</p></div><div class="card"><h3>Legality</h3><p>Only authorized data and systems. No unauthorized access.</p></div><div class="card"><h3>Clarity</h3><p>Findings, assumptions and recommendations are labeled separately.</p></div></div>
+</section>
+
+<section id="contact" class="rv">
+<h2>Contact</h2>
+<p class="lead">Open to internships and junior roles in DFIR, SOC and penetration testing.</p>
+<a class="btn" href="https://github.com/yousefkamel190" target="_blank" rel="noopener">GitHub</a>
+</section>
+<footer>© 2026 Yousef Kamel · Cybersecurity, Digital Forensics</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// typing terminal
+const lines=[["$ ","hash --verify evidence.img"],["","sha256: 9f2c…a41e  MATCH ✔"],["$ ","custody --log E-001 'seized, sealed, transferred'"],["","entry recorded 2026-12-05T00:00Z"],["$ ","report --separate facts,assumptions,gaps"]];
+(async()=>{const t=$('#term');let h='';for(const[p,x]of lines){h+=`<span class="c">${p}</span>`;for(const ch of x){h+=ch.replace('<','&lt;');t.innerHTML=h+'<span class="cur"></span>';await new Promise(r=>setTimeout(r,p?35:12))}h+='<br>'}t.innerHTML=h+'<span class="c">$ </span><span class="cur"></span>'})();
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#p'+b.dataset.t).classList.add('on')});
+// reveal
+const io=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('in')),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+// hashing
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const dg=(a,d)=>crypto.subtle.digest(a,d).then(hex);
+async function doFile(f){if(!f)return;$('#hout').textContent='Hashing '+f.name+'…';const h=await dg('SHA-256',await f.arrayBuffer());$('#hout').innerHTML=`${f.name} (${f.size} bytes)<br>${h}`;window._h=h;chk()}
+function chk(){const e=$('#exp').value.trim().toLowerCase().replace(/\s/g,'');if(!e||!window._h){$('#hres').textContent='';return}$('#hres').innerHTML=e===window._h?'<span class="ok">✔ Match: integrity verified</span>':'<span class="bad">✘ Mismatch: file differs from expected hash</span>'}
+const dr=$('#drop'),fi=$('#fi');dr.onclick=()=>fi.click();fi.onchange=()=>doFile(fi.files[0]);
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('h')};dr.ondragleave=()=>dr.classList.remove('h');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('h');doFile(e.dataTransfer.files[0])};
+$('#exp').oninput=chk;
+async function th(){const v=$('#tx').value;$('#tout').textContent=v?await dg($('#alg').value,new TextEncoder().encode(v)):''}
+$('#tx').oninput=th;$('#alg').onchange=th;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// custody
+let cc=JSON.parse(localStorage.getItem('cc')||'[]');
+function rc(){$('#ctab').innerHTML=cc.length?'<tr><th>Time (UTC)</th><th>ID</th><th>Item</th><th>Transfer</th><th>Purpose</th></tr>'+cc.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join(''):''}
+$('#cadd').onclick=()=>{if(!$('#c1').value)return;cc.push([new Date().toISOString().slice(0,19)+'Z',$('#c1').value,$('#c2').value,$('#c3').value,$('#c4').value]);localStorage.setItem('cc',JSON.stringify(cc));['c1','c2','c3','c4'].forEach(i=>$('#'+i).value='');rc()};
+$('#cclr').onclick=()=>{cc=[];localStorage.removeItem('cc');rc()};rc();
+// timeline
+let tl=JSON.parse(localStorage.getItem('tl')||'[]');
+function rt(){tl.sort((a,b)=>a[0]<b[0]?-1:1);$('#ttab').innerHTML=tl.length?'<tr><th>Time</th><th>Event</th><th>Source</th><th>Conf.</th></tr>'+tl.map(r=>`<tr><td>${esc(r[0].replace('T',' '))}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join(''):''}
+$('#tadd').onclick=()=>{if(!$('#t1').value||!$('#t2').value)return;tl.push([$('#t1').value,$('#t2').value,$('#t3').value,$('#t4').value]);localStorage.setItem('tl',JSON.stringify(tl));$('#t2').value='';rt()};
+$('#tclr').onclick=()=>{tl=[];localStorage.removeItem('tl');rt()};rt();
+// sanitization
+function san(){const m=$('#s1').value,s=$('#s2').value,l=$('#s3').value;let r,w;
+if(s==='high'&&l==='y'){r='Destroy';w='High-sensitivity media leaving your control: destroy, then verify and document.'}
+else if(s==='low'&&l==='n'){r=m==='ssd'||m==='mob'?'Clear (verify)':'Clear';w='Low sensitivity and reused internally: logical overwrite or factory-level clear, then verify.'}
+else if(m==='ssd'||m==='mob'){r='Purge (e.g. cryptographic erase / block erase)';w='Overwriting is unreliable on flash media because of wear leveling. Use device-supported purge, cryptographic erase, or destroy.'}
+else if(m==='opt'){r='Destroy';w='Optical and tape media generally cannot be reliably cleared in place. Destroy.'}
+else{r=(s==='mod'&&l==='n')?'Clear (Purge if policy requires)':'Purge';w='Use a supported secure erase or degauss method for magnetic media, then verify.'}
+$('#sout').innerHTML=`<b style="color:var(--a)">${r}</b><br>${w}<br><span style="color:var(--m)">Then: verify, record the method, tool, operator and date in the sanitization log.</span>`}
+['s1','s2','s3'].forEach(i=>$('#'+i).onchange=san);san();
+</script></body></html>
