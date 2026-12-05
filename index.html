@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yousef Kamel | Digital Forensics Portfolio</title>
-<meta name="description" content="Digital Forensics portfolio: NICE competency mapping, lab design, incident investigation, NIST SP 800-88 media sanitization. Includes working forensic tools.">
+<meta name="description" content="Digital Forensics portfolio, Faculty of Artificial Intelligence, Cybersecurity Department: NICE workforce competency analysis, laboratory instruction, incident investigation, and NIST SP 800-88 media sanitization, each mapped to the assessment rubric of the Digital Forensics Student Activity Handbook.">
 <style>
 :root{--bg:#070b10;--p:#0d141c;--p2:#121c27;--b:#1e2d3d;--t:#d7e3ee;--m:#7f93a7;--a:#00e5a8;--a2:#3aa0ff;--w:#ffb454}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}th,td{t
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:28px}
 input,select,textarea{width:100%;background:#05080c;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:10px;font:inherit;margin:6px 0}
 label{font-size:13px;color:var(--m)}
-.out{background:#05080c;border:1px dashed var(--b);border-radius:8px;padding:12px;word-break:break-all;font-family:ui-monospace,monospace;font-size:13px;color:var(--a);min-height:44px;margin-top:8px}
+.out{background:#05080c;border:1px dashed var(--b);border-radius:8px;padding:12px;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:13px;color:var(--a);min-height:44px;margin-top:8px}
 .drop{border:2px dashed var(--b);border-radius:10px;padding:26px;text-align:center;color:var(--m);cursor:pointer}.drop.h{border-color:var(--a);color:var(--a)}
 .ok{color:var(--a)}.bad{color:#ff6b6b}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
@@ -45,17 +45,70 @@ label{font-size:13px;color:var(--m)}
 .flow div.act{border-color:var(--a);color:var(--a)}
 .note{border-left:3px solid var(--w);background:#ffb45411;padding:10px 14px;border-radius:0 8px 8px 0;color:#e8c99a;font-size:14px;margin-top:16px}
 footer{text-align:center;color:var(--m);padding:40px 20px;border-top:1px solid var(--b);font-size:14px}
-.rv{opacity:0;transform:translateY(20px);transition:.6s}.rv.in{opacity:1;transform:none}
+.rv{opacity:1}.rv.in{opacity:1}
 @media print{nav,.btn{display:none}body{background:#fff;color:#000}}
-</style></head><body>
-<nav><div><b>YK@forensics:~$</b><a href="#about">About</a><a href="#activities">Activities</a><a href="#lab">Live Lab</a><a href="#method">Methodology</a><a href="#contact">Contact</a></div></nav>
 
-<header>
+/* --- rubric edition additions --- */
+.act{max-width:1100px;margin:auto;padding:60px 20px;border-top:1px solid var(--b)}
+.act>h2{margin-bottom:6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.meta span{background:var(--p2);border:1px solid var(--b);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--t)}
+h3.crit{font-size:20px;margin:38px 0 6px;padding-left:12px;border-left:3px solid var(--a);color:var(--t);line-height:1.3}
+h3.crit em{font-style:normal;color:var(--a);font-family:ui-monospace,monospace;font-size:13px;margin-left:8px;letter-spacing:.04em;white-space:nowrap}
+h4{font-size:15px;margin:20px 0 6px;color:var(--t)}
+h4:before{content:"\25B8  ";color:var(--a2)}
+p,li{color:var(--m)}
+p b,li b,td b,th b{color:var(--t)}
+.fill{border:1px dashed var(--w);background:#ffb4540f;border-radius:10px;padding:10px 13px;color:#e8c99a;font-size:14px;margin:10px 0}
+.fill b{color:var(--w);text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:6px}
+.fwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0 6px}
+.far{background:var(--p);border:1px solid var(--b);border-left-width:3px;border-radius:12px;padding:16px}
+.far h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.far h4:before{content:none}
+.far.f{border-left-color:var(--a)}.far.a{border-left-color:var(--a2)}.far.r{border-left-color:var(--w)}
+.far ul{margin:0;padding-left:18px;font-size:14px}
+.far li{margin:5px 0}
+.st{font-family:ui-monospace,monospace;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--b);white-space:nowrap;display:inline-block}
+.st.c{color:var(--a);border-color:#00e5a855;background:#00e5a811}
+.st.p{color:var(--w);border-color:#ffb45455;background:#ffb45411}
+tr.tot td{color:var(--t);font-weight:700;border-top:1px solid var(--a);border-bottom:0}
+.refs{font-size:14px}.refs li{margin:7px 0}
+.tick{list-style:none;padding-left:0}
+.tick li{padding-left:26px;position:relative;font-size:14px}
+.tick li:before{content:"\2610";position:absolute;left:0;color:var(--a);font-size:16px}
+pre{background:#05080c;border:1px solid var(--b);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#9fe9d0;margin:10px 0}
+pre b{color:var(--m);font-weight:400}
+code{background:#05080c;border:1px solid var(--b);border-radius:5px;padding:1px 5px;font-size:13px;color:#9fe9d0}
+.small{font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.jump a{background:var(--p);border:1px solid var(--b);border-radius:8px;padding:9px 16px;font-size:14px;color:var(--m);text-decoration:none}
+.jump a:hover{border-color:var(--a);color:var(--a)}
+@media print{.fill{background:#fff;color:#000;border-color:#888}pre{white-space:pre-wrap}.rv{opacity:1!important;transform:none!important}}
+</style></head><body>
+<nav><div><b>YK@forensics:~$</b><a href="#cover">Cover</a><a href="#about">About</a><a href="#map">Assessment map</a><a href="#a1">1 NICE</a><a href="#a2">2 Lab</a><a href="#a3">3 Investigation</a><a href="#a4">4 Sanitization</a><a href="#lab">Live Lab</a><a href="#refs">References</a></div></nav>
+<header id="cover">
 <span class="tag">Digital Forensics · Cybersecurity Undergraduate</span>
 <h1>Evidence first.<br><span>Facts over assumptions.</span></h1>
-<p class="lead">I'm Yousef Kamel, a cybersecurity student. This portfolio documents my Digital Forensics coursework: workforce competency analysis, laboratory design, incident investigation and secure media sanitization. It also includes working forensic utilities you can use right here.</p>
-<a class="btn" href="#lab">Try the live lab</a><a class="btn o" href="#activities">View activities</a>
+<p class="lead">Yousef Kamel, cybersecurity student. This portfolio presents the four activities of the Digital Forensics Student Activity Handbook. Each activity is structured against that activity's assessment rubric, so every criterion is answered in a named section, and every activity separates verified facts from assumptions and recommendations.</p>
+<a class="btn" href="#a1">Start with Activity 1</a><a class="btn o" href="#lab">Try the live lab</a>
 <div class="term" id="term"></div>
+
+<h3 class="crit" style="margin-top:46px">Submission cover <em>handbook section 7</em></h3>
+<table>
+<tr><th style="width:38%">Field</th><th>Entry</th></tr>
+<tr><td>Faculty</td><td>Faculty of Artificial Intelligence</td></tr>
+<tr><td>Department</td><td>Cybersecurity Department</td></tr>
+<tr><td>Course</td><td>Digital Forensics</td></tr>
+<tr><td>Activity number and title</td><td>Activities 1 to 4, presented as one portfolio. Individual activity numbers and titles are repeated at the head of each activity section.</td></tr>
+<tr><td>Student name</td><td>Yousef Kamel</td></tr>
+<tr><td>Student ID</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>student ID</span></td></tr>
+<tr><td>Instructor</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>instructor name</span></td></tr>
+<tr><td>Submission date</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>submission date</span></td></tr>
+<tr><td>Working mode per activity</td><td>Activity 1 individual or teams of 2 to 3; Activities 2 and 4 teams of 2 to 3; Activity 3 teams of 3 to 4. Team member names and IDs are listed in each activity section.</td></tr>
+<tr><td>Declaration</td><td>This submission represents my own academic work. All external resources, references, datasets and tools used are acknowledged in the reference list and in each activity. No finding in this portfolio is presented without the evidence that supports it.</td></tr>
+</table>
+<div class="note">General submission requirements (handbook 1.4): student name, ID, course and activity number are on this cover; technical terminology, references to standards, evidence items, and the separation of actual findings, assumptions and recommendations are handled in every activity; academic integrity and ethical research requirements are stated in the declaration above and in the legal and ethical note under each activity.</div>
 </header>
 
 <section id="about" class="rv">
@@ -70,37 +123,726 @@ footer{text-align:center;color:var(--m);padding:40px 20px;border-top:1px solid v
 <div class="pills" style="margin-top:22px"><span>Autopsy</span><span>FTK Imager</span><span>The Sleuth Kit</span><span>Volatility</span><span>Wireshark</span><span>SIFT Workstation</span><span>NICE Framework</span><span>NIST SP 800-88</span></div>
 </section>
 
-<section id="activities" class="rv">
-<h2>Coursework Activities</h2>
-<p class="lead">Four structured activities from the Digital Forensics Student Activity Handbook. Select one.</p>
-<div class="tabs" id="tabs"><button class="on" data-t="0">1 · NICE Workforce</button><button data-t="1">2 · Lab Design</button><button data-t="2">3 · Incident Investigation</button><button data-t="3">4 · Media Sanitization</button></div>
+<section id="map" class="rv">
+<h2>Assessment map</h2>
+<p class="lead">How this portfolio is scored, and where each part of the marking scheme is answered.</p>
+<h4>Activity weighting (handbook 6.1)</h4>
+<table>
+<tr><th>Activity</th><th>Weight</th><th>Rubric section</th><th>Criteria</th></tr>
+<tr><td>1. Digital Forensics Workforce, NICE Framework</td><td>20%</td><td>2.8</td><td>6</td></tr>
+<tr><td>2. Digital Forensics Laboratory Instruction</td><td>25%</td><td>3.8</td><td>7</td></tr>
+<tr><td>3. Investigation of Advertisements Displayed in 6th of October District</td><td>30%</td><td>4.9</td><td>7</td></tr>
+<tr><td>4. Storage Media Sanitization, NIST SP 800-88</td><td>25%</td><td>5.8</td><td>7</td></tr>
+</table>
+<h4>Instructor evaluation sheet (handbook section 8)</h4>
+<table>
+<tr><th>Evaluation item</th><th>Max</th><th>Where it is answered</th></tr>
+<tr><td>Understanding of objectives</td><td>10</td><td>Each activity opens with its objective, learning outcomes and a rubric alignment table, then answers every criterion by name.</td></tr>
+<tr><td>Technical knowledge</td><td>20</td><td>Standards-based sections in every activity: NICE Framework components (SP 800-181 Rev. 1), acquisition and examination procedure, evidence handling, NIST SP 800-88 Rev. 1 outcomes.</td></tr>
+<tr><td>Practical implementation</td><td>25</td><td>Activity 2 implementation procedure with commands and screenshot slots, Activity 3 acquisition plan, Activity 4 sanitization execution and verification, plus the working tools in the Live Lab.</td></tr>
+<tr><td>Analytical and problem-solving skills</td><td>20</td><td>Competency gap analysis, peer validation and troubleshooting, hypothesis analysis with supporting and contradicting evidence, sanitization decision matrix.</td></tr>
+<tr><td>Documentation and evidence</td><td>15</td><td>Chain of custody, evidence registers, timelines, verification records, references, and the findings, assumptions and recommendations block in each activity.</td></tr>
+<tr><td>Professional conduct and presentation</td><td>10</td><td>Legal and ethical statements, use of authorized datasets only, limitations stated with every conclusion, consistent structure across the four activities.</td></tr>
+</table>
+<div class="jump"><a href="#a1">Activity 1 · NICE</a><a href="#a2">Activity 2 · Lab</a><a href="#a3">Activity 3 · Investigation</a><a href="#a4">Activity 4 · Sanitization</a><a href="#lab">Live Lab</a><a href="#refs">References</a></div>
+</section>
+<section id="a1" class="act rv">
+<span class="n">ACTIVITY 01 · RUBRIC 2.8 · 100 MARKS · WEIGHT 20%</span>
+<h2>Digital Forensics Workforce Analysis Based on NICE</h2>
+<p class="lead">Analyze the NICE Workforce Framework to identify the professional work roles, Knowledge, Skills and Tasks (KSTs) associated with Digital Forensics, and evaluate the competencies required to perform digital forensic investigations.</p>
+<div class="meta"><span>Research and competency analysis</span><span>3 to 4 hours</span><span>Individual or teams of 2 to 3</span><span>Intermediate</span><span>Report 5 to 7 pages</span><span>Deck 5 to 10 slides</span></div>
+<p class="small">Team members and IDs: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>names and IDs, or write "individual work"</span></p>
 
-<div class="pane on" id="p0"><h3>Digital Forensics Workforce: NICE Framework</h3>
-<p style="color:var(--m)">Analyze the NIST NICE Workforce Framework to identify forensic work roles, extract Knowledge, Skills and Tasks (KSTs), and evaluate competency gaps.</p>
-<div class="pills"><span>Research</span><span>Competency analysis</span><span>Individual</span></div>
-<h4>Approach</h4><ul><li>Identify at least three work roles, verified against the official framework.</li><li>Extract actual KST statements rather than assuming them.</li><li>Build a role-to-KST competency mapping matrix.</li><li>Run a gap analysis: entry-level essentials, lab-dependent skills, evidence-integrity and admissibility competencies.</li></ul>
-<h4>Deliverables</h4><ul><li>Competency matrix and responsibilities table</li><li>Gap analysis, 5 to 7 page report, slide deck</li></ul>
-<p><a href="https://www.nist.gov/itl/applied-cybersecurity/nice" target="_blank" rel="noopener">NIST NICE Workforce Framework →</a></p></div>
+<h4>Learning outcomes (handbook 2.3)</h4>
+<p class="small">By completing this activity I should be able to: (1) explain the structure and purpose of the NICE Workforce Framework; (2) identify the work roles relevant to digital forensics; (3) extract and classify the associated Knowledge, Skills and Tasks; (4) map professional competencies to practical forensic responsibilities; (5) evaluate competency gaps and identify development requirements.</p>
+<h4>Rubric alignment (handbook 2.8)</h4>
+<table>
+<tr><th>Criterion</th><th style="text-align:right">Marks</th><th>Where it is answered</th></tr>
+<tr><td>Understanding of NICE Framework</td><td style="text-align:right;white-space:nowrap">15</td><td>Framework purpose, component definitions, and the category map with forensic relevance</td></tr>
+<tr><td>Accuracy of Work Role Identification</td><td style="text-align:right;white-space:nowrap">20</td><td>Three roles with their published descriptions, category, relevance and verification source</td></tr>
+<tr><td>KST Extraction and Classification</td><td style="text-align:right;white-space:nowrap">25</td><td>Classification tests for Task, Knowledge and Skill, and the KST matrix</td></tr>
+<tr><td>Competency Mapping and Analysis</td><td style="text-align:right;white-space:nowrap">20</td><td>Mapping matrix, the four gap-analysis questions, and the development plan</td></tr>
+<tr><td>Technical Report and References</td><td style="text-align:right;white-space:nowrap">10</td><td>Report structure per handbook 2.9 and the reference list</td></tr>
+<tr><td>Presentation and Discussion</td><td style="text-align:right;white-space:nowrap">10</td><td>Deck outline and the discussion questions the work must answer</td></tr>
+<tr class="tot"><td>Total</td><td style="text-align:right">100</td><td>Every criterion above has a named section in this page.</td></tr>
+</table>
+<h3 class="crit">Understanding of NICE Framework <em>15 marks</em></h3>
+<p>The NICE Workforce Framework for Cybersecurity is published by the National Initiative for Cybersecurity Education at NIST as Special Publication 800-181 Revision 1, <i>Workforce Framework for Cybersecurity (NICE Framework)</i>, November 2020, which supersedes the August 2017 edition. It is a common lexicon for describing cybersecurity work: what is done, and what a person must know and be able to do to perform it. Its value in this activity is that it replaces opinion about "what a forensic analyst does" with published, referenceable statements.</p>
+<p>The framework is not a list of job titles. Work roles group work for which someone is responsible or accountable; employers map their own job titles onto them. The data components are maintained separately from the publication itself, on the NICE Framework Resource Center, so the version of the components consulted must be stated in any analysis that quotes them.</p>
+<table>
+<tr><th>Component</th><th>Definition as published</th><th>How it is used in this activity</th></tr>
+<tr><td>Work Role Categories</td><td>A high-level grouping of common cybersecurity functions.</td><td>Locates forensic work inside the framework before selecting roles.</td></tr>
+<tr><td>Work Roles</td><td>A grouping of work for which someone is responsible or accountable.</td><td>The unit of analysis: three roles are selected and verified.</td></tr>
+<tr><td>Task, Knowledge and Skill statements</td><td>A set of discrete building blocks that describe the work to be done (in the form of Tasks) and what is required to perform that work (through Knowledge and Skills).</td><td>The KSTs extracted for each role and classified in the matrix.</td></tr>
+<tr><td>Competency Areas</td><td>Clusters of related Knowledge and Skill statements that correlate with one's capability to perform Tasks in a particular domain.</td><td>Used in the gap analysis to group development needs rather than listing them item by item.</td></tr>
+</table>
+<h4>Where forensic work sits in the framework</h4>
+<table>
+<tr><th>Category</th><th>Scope as published</th><th>Relevance to Digital Forensics</th></tr>
+<tr><td>Oversight and Governance (OG)</td><td>Leadership, management, direction and advocacy so the organization may manage cybersecurity-related risks.</td><td>Sets the policy, legal authority and retention rules a forensic examination works inside.</td></tr>
+<tr><td>Design and Development (DD)</td><td>Research, design, development and testing of secure technology systems.</td><td>Provides the systems and logging design that later determines what evidence exists.</td></tr>
+<tr><td>Implementation and Operation (IO)</td><td>Planning, implementing and operating of technology systems and services.</td><td>Owns the infrastructure that forensic acquisition and examination depend on.</td></tr>
+<tr><td>Protection and Defense (PD)</td><td>Protects against, identifies, and analyzes risks to technology systems or networks. Includes investigation of cybersecurity events or crimes related to technology systems and networks.</td><td>Contains the three selected roles: Digital Forensics, Incident Response, Insider Threat Analysis.</td></tr>
+<tr><td>Investigation (IN)</td><td>Collects, processes, analyzes and disseminates information from all sources of intelligence on foreign actors' cyberspace programs, intentions, capabilities, research and development, and operational activities.</td><td>Adjacent, not interchangeable: intelligence work differs in authority and reporting from incident-driven forensics.</td></tr>
+</table>
+<p class="small">Category names and scope statements are taken from the NICE Framework work role categories as published by NIST and NICCS. The Cyberspace Intelligence and Cyberspace Effects categories now sit in the DoD Cyber Workforce Framework (DCWF) rather than the NICE Framework, which is why they are not analysed here.</p>
+<div class="fill"><b>Fill</b>NICE Framework Components version consulted: release or download date of the components file, and the date you accessed the pages. State it once here; every quoted statement below then has a dated source.</div>
 
-<div class="pane" id="p1"><h3>Digital Forensics Laboratory Instruction</h3>
-<p style="color:var(--m)">Design, implement and validate a reproducible forensic lab for one chosen topic: disk, memory, Windows artifacts, network, email or mobile.</p>
-<div class="pills"><span>Lab design</span><span>Team</span><span>Intermediate to advanced</span></div>
-<div class="flow"><div>Scenario</div><i>→</i><div>Requirements</div><i>→</i><div>Procedure</div><i>→</i><div>Implement</div><i>→</i><div>Peer validation</div><i>→</i><div class="act">Revise</div></div>
-<table><tr><th>Tool</th><th>Used for</th></tr><tr><td>Autopsy / Sleuth Kit</td><td>Disk and file system analysis</td></tr><tr><td>FTK Imager</td><td>Image acquisition</td></tr><tr><td>Volatility</td><td>Memory forensics</td></tr><tr><td>Wireshark</td><td>Network traffic</td></tr><tr><td>Eric Zimmerman's tools</td><td>Windows artifacts</td></tr><tr><td>SIFT Workstation</td><td>Examination environment</td></tr></table>
-<p><a href="https://www.sleuthkit.org/" target="_blank" rel="noopener">The Sleuth Kit</a> · <a href="https://www.autopsy.com/" target="_blank" rel="noopener">Autopsy</a> · <a href="https://www.sans.org/tools/sift-workstation/" target="_blank" rel="noopener">SIFT</a></p></div>
+<h3 class="crit">Accuracy of Work Role Identification <em>20 marks</em></h3>
+<p>Three roles were selected, all from the Protection and Defense (PD) category, because each is defined by the framework in terms of investigating cybersecurity events rather than by assumption. Each title and description below is quoted from the framework's published work role list; nothing is paraphrased into a role the framework does not define.</p>
+<table>
+<tr><th>Work Role</th><th>Category</th><th>Description as published</th><th>Relevance to Digital Forensics</th></tr>
+<tr><td><b>Digital Forensics</b></td><td>PD</td><td>Responsible for analyzing digital evidence from computer security incidents to derive useful information in support of system and network vulnerability mitigation.</td><td>The core role: evidence identification, acquisition, examination and reporting. This is the role the portfolio as a whole prepares for.</td></tr>
+<tr><td><b>Incident Response</b></td><td>PD</td><td>Responsible for investigating, analyzing, and responding to network cybersecurity incidents.</td><td>Consumes forensic output while the incident is live; sets the containment decisions that determine what evidence survives. Activity 3 is written from this joint perspective.</td></tr>
+<tr><td><b>Insider Threat Analysis</b></td><td>PD</td><td>Responsible for identifying and assessing the capabilities and activities of cybersecurity insider threats; produces findings to help initialize and support law enforcement and counterintelligence activities and investigations.</td><td>Requires the same evidence discipline with a different authority basis: employment and legal constraints, and findings that may be used in proceedings.</td></tr>
+</table>
+<div class="fill"><b>Fill</b>Work role IDs from the components file for each of the three roles, plus one sentence per role on why it was selected and one role you considered and rejected (for example a governance or intelligence role) with the reason. Verifying the ID is what separates a checked selection from an assumed one.</div>
+<p class="small">Verification method: titles and descriptions were read from the NICE Framework work role categories published by NIST and NICCS, accessed 5 December 2026. Where an older edition of the framework uses a different title for similar work, this submission keeps the current components and states the version, rather than mixing editions.</p>
 
-<div class="pane" id="p2"><h3>Investigation of Advertisements Displayed in 6th of October District</h3>
-<p style="color:var(--m)">Case-based investigation from a forensic investigator's perspective: gather public information, identify evidence sources, plan acquisition, reconstruct a timeline, and test hypotheses.</p>
-<div class="pills"><span>Incident investigation</span><span>Team</span><span>Advanced</span></div>
-<h4>Candidate hypotheses (not conclusions)</h4>
-<table><tr><th>Hypothesis</th><th>Evidence to examine</th></tr><tr><td>Compromised CMS / ad management platform</td><td>Audit logs, user activity</td></tr><tr><td>Credential compromise</td><td>Authentication records</td></tr><tr><td>Compromised display controller</td><td>Controller logs and configuration</td></tr><tr><td>Insider activity or operational error</td><td>Change records, CCTV, access logs</td></tr></table>
-<div class="note">The original brief gives no date, technical details or confirmed cause. Facts must come from reliable sources, and no hypothesis is declared confirmed without forensic evidence. Use the Source Register and Chain of Custody tools below for this case.</div></div>
+<h3 class="crit">KST Extraction and Classification <em>25 marks</em></h3>
+<p>Statements are extracted from the components file for each selected role and classified before they are mapped:</p>
+<table>
+<tr><th>Class</th><th>What it describes</th><th>Test applied when classifying</th><th>Typical forensic example</th></tr>
+<tr><td><b>Task (T)</b></td><td>A discrete piece of work performed as part of the role.</td><td>Can it be assigned, started and finished? If it describes doing, it is a Task.</td><td>Collecting digital evidence, examining a forensic image, documenting findings.</td></tr>
+<tr><td><b>Knowledge (K)</b></td><td>A body of facts, principles or concepts a person holds.</td><td>Can it be examined in a written test? If it is knowing rather than doing, it is Knowledge.</td><td>Knowledge of file systems, of forensic methodology, of legal admissibility requirements.</td></tr>
+<tr><td><b>Skill (S)</b></td><td>A proficiency developed through practice and demonstrated by performance.</td><td>Does it require practice and produce a measurable result? Then it is a Skill.</td><td>Acquiring an image without alteration, examining artefacts, producing a technical report.</td></tr>
+</table>
+<p>Each statement keeps its published identifier and its exact wording. Paraphrasing would break the link back to the framework and make the mapping unverifiable.</p>
+<h4>Competency mapping matrix</h4>
+<table>
+<tr><th>Work Role</th><th>Task statements</th><th>Knowledge statements</th><th>Skill statements</th><th>Practical forensic responsibility</th></tr>
+<tr><td>Digital Forensics</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>T-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>S-IDs and wording</span></td><td>Evidence acquisition, examination, reporting (Activity 2 and the Live Lab tools).</td></tr>
+<tr><td>Incident Response</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>T-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>S-IDs and wording</span></td><td>Triage, containment, timeline reconstruction (Activity 3).</td></tr>
+<tr><td>Insider Threat Analysis</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>T-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K-IDs and wording</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>S-IDs and wording</span></td><td>User activity and authentication evidence, access records, reporting under legal constraint.</td></tr>
+</table>
+<div class="fill"><b>Fill</b>At least three Task, three Knowledge and three Skill statements per role, copied verbatim with their identifiers from the components file. This is the 25-mark criterion: the extraction is the work, and it has to be yours.</div>
 
-<div class="pane" id="p3"><h3>Storage Media Sanitization: NIST SP 800-88</h3>
-<p style="color:var(--m)">Apply NIST SP 800-88 media sanitization guidance: Clear, Purge or Destroy, with verification and documentation. Try the decision helper in the Live Lab.</p>
-<div class="pills"><span>Data sanitization</span><span>NIST SP 800-88</span></div>
-<table><tr><th>Method</th><th>Idea</th></tr><tr><td>Clear</td><td>Logical techniques against simple, non-invasive recovery</td></tr><tr><td>Purge</td><td>Physical or logical techniques that make recovery infeasible even with lab techniques</td></tr><tr><td>Destroy</td><td>Render the media unusable, followed by verification</td></tr></table>
-<p><a href="https://csrc.nist.gov/pubs/sp/800/88/r1/final" target="_blank" rel="noopener">NIST SP 800-88 →</a></p></div>
+<h3 class="crit">Competency Mapping and Analysis <em>20 marks</em></h3>
+<p>The matrix above links roles to statements. This section links statements to work, and to the evidence in this portfolio that shows the competency being practised.</p>
+<table>
+<tr><th>Competency area</th><th>Representative KSTs</th><th>Where it is demonstrated in this portfolio</th><th>Evidence status</th></tr>
+<tr><td>Evidence acquisition and integrity</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K and S IDs</span></td><td>Activity 2 acquisition procedure; hash verifier and chain of custody tools in the Live Lab</td><td>Procedure written, execution evidence to add</td></tr>
+<tr><td>Examination and artefact analysis</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K and S IDs</span></td><td>Activity 2 examination steps; Activity 3 evidence identification matrix</td><td>Procedure written, execution evidence to add</td></tr>
+<tr><td>Timeline and correlation</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K and S IDs</span></td><td>Activity 3 timeline reconstruction; timeline builder tool</td><td>Method defined, case timeline to add</td></tr>
+<tr><td>Reporting and admissibility</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K and S IDs</span></td><td>Findings, assumptions and recommendations block in each activity; chain of custody record</td><td>Structure in place</td></tr>
+<tr><td>Sanitization and disposition</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>K and S IDs</span></td><td>Activity 4 and the NIST 800-88 decision helper</td><td>Procedure written, device records to add</td></tr>
+</table>
+<h4>Professional competency gap analysis</h4>
+<p>The four questions the activity requires answered, with the structure each answer needs:</p>
+<table>
+<tr><th>Question</th><th>What the answer must contain</th><th>Current position</th></tr>
+<tr><td>Which competencies are essential at entry level?</td><td>Named KSTs, not adjectives. Rank by frequency across the three roles: statements that appear in all three are the entry-level core.</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>your ranked list</span></td></tr>
+<tr><td>Which skills require practical laboratory experience?</td><td>Skills that cannot be evidenced by reading: acquisition without alteration, tool operation, artefact interpretation, peer reproducibility.</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>your list, linked to Activity 2</span></td></tr>
+<tr><td>Which competencies relate to evidence integrity and legal admissibility?</td><td>Chain of custody, hashing and verification, write blocking, authorization, documentation of limitations.</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>your list, linked to Activity 3</span></td></tr>
+<tr><td>What training or certification supports development?</td><td>Certification or course, the specific gap it closes, and the evidence it would produce. Name only what you can state a reason for.</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>your development plan</span></td></tr>
+</table>
+<p class="small">Existing grounding to build on, stated on this site's About section: Cisco CCNA, and NTI certificates in Introduction to Cybersecurity and Ethical Hacking. Each maps to a Knowledge cluster rather than to a practical forensic Skill, which is itself a finding worth stating in the gap analysis.</p>
+
+<h3 class="crit">Technical Report and References <em>10 marks</em></h3>
+<p>The written report follows the submission template in handbook 2.9: introduction; overview of the NICE Workforce Framework; identification of relevant work roles; Knowledge, Skills and Tasks analysis; competency mapping matrix; professional competency gap analysis; conclusions and recommendations; references. This page mirrors that order, so the page and the report cannot drift apart.</p>
+<table>
+<tr><th>Output</th><th>Required</th><th>Location</th></tr>
+<tr><td>Technical report</td><td>Approximately 5 to 7 pages</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>PDF link or attachment</span></td></tr>
+<tr><td>Presentation</td><td>5 to 10 slides</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>deck link</span></td></tr>
+<tr><td>References</td><td>Standards and official documentation</td><td>See the reference list at the end of this page; every framework statement above traces to one of them.</td></tr>
+</table>
+
+<h3 class="crit">Presentation and Discussion <em>10 marks</em></h3>
+<p>The deck carries the same six sections as the report. A workable slide order: purpose and method (1), framework structure and components (2), the three selected roles and how they were verified (3), KST extraction method and one worked example (4), the competency matrix (5), gap analysis (6), conclusions and development plan (7), references (8).</p>
+<p>Discussion questions this work should be able to answer: why these three roles and not others; how a statement was classified as a Skill rather than a Task; what evidence would show a competency is held rather than described; where the framework stops being useful because it describes work, not proficiency levels.</p>
+<div class="fill"><b>Fill</b>Deck link, and your own answers to the four discussion questions in note form, so the discussion is delivered rather than improvised.</div>
+
+<h3 class="crit">Actual findings, assumptions and recommendations <em>handbook 1.4</em></h3>
+<div class="fwrap">
+<div class="far f"><h4>Actual findings (verified)</h4><ul>
+<li>The NICE Framework is published as NIST SP 800-181 Rev. 1 (November 2020) and supersedes the 2017 edition.</li>
+<li>Its components are defined as work role categories, work roles, Task, Knowledge and Skill statements, and competency areas.</li>
+<li>Digital Forensics, Incident Response and Insider Threat Analysis are published work roles in the Protection and Defense category, with the descriptions quoted above.</li>
+<li>Cyberspace Intelligence and Cyberspace Effects categories now sit in the DCWF, not the NICE Framework.</li>
+</ul><p class="small">Each finding above is checkable against the reference list.</p></div>
+<div class="far a"><h4>Assumptions</h4><ul>
+<li>That the reader's assessment expects the current components rather than the 2017 edition. The version is stated so the assumption is visible.</li>
+<li>That the three selected roles cover the forensic work this portfolio presents. A fourth role would strengthen coverage if the team's scope widens.</li>
+<li>That KST statements will be copied verbatim. Any paraphrase would invalidate the mapping.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>add your own assumptions, and mark any you later confirmed or dropped</p></div>
+<div class="far r"><h4>Recommendations</h4><ul>
+<li>Keep a dated copy of the components file used, so quoted statements stay verifiable after NIST updates the data.</li>
+<li>State the framework version on the first page of the report, not in an appendix.</li>
+<li>Link each gap in the analysis to a specific piece of evidence that would close it, not to a course title.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own recommendations from the gap analysis</p></div>
+</div>
+
+<h4>Expected outputs (handbook 2.7)</h4>
+<table>
+<tr><th>Required output</th><th>Status</th></tr>
+<tr><td>List of at least three relevant NICE work roles</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>KST competency mapping matrix</td><td><span class="st p">Structure ready, statements to add</span></td></tr>
+<tr><td>Professional responsibilities mapping table</td><td><span class="st p">Structure ready, content to add</span></td></tr>
+<tr><td>Competency gap analysis</td><td><span class="st p">Structure ready, answers to add</span></td></tr>
+<tr><td>Technical report, 5 to 7 pages</td><td><span class="st p">To attach</span></td></tr>
+<tr><td>Presentation, 5 to 10 slides</td><td><span class="st p">To attach</span></td></tr>
+</table>
+</section>
+<section id="a2" class="act rv">
+<span class="n">ACTIVITY 02 · RUBRIC 3.8 · 100 MARKS · WEIGHT 25%</span>
+<h2>Digital Forensics Laboratory Instruction</h2>
+<p class="lead">Design and develop a laboratory instruction for a selected Digital Forensics investigation: the laboratory environment, required tools, evidence handling procedures, step-by-step implementation, and verification of results.</p>
+<div class="meta"><span>Practical laboratory design</span><span>6 to 8 hours</span><span>Teams of 2 to 3</span><span>Intermediate to advanced</span><span>Manual 10 to 15 pages</span></div>
+<p class="small">Team members and IDs: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>names and IDs</span></p>
+
+<h4>Learning outcomes (handbook 3.3)</h4>
+<p class="small">By completing this activity I should be able to: (1) select an appropriate laboratory topic; (2) identify the necessary forensic tools and laboratory resources; (3) configure a controlled forensic examination environment; (4) develop reproducible forensic investigation procedures; (5) apply evidence preservation and documentation techniques; (6) evaluate and verify the results of the examination.</p>
+<h4>Rubric alignment (handbook 3.8)</h4>
+<table>
+<tr><th>Criterion</th><th style="text-align:right">Marks</th><th>Where it is answered</th></tr>
+<tr><td>Laboratory Scenario and Objective</td><td style="text-align:right;white-space:nowrap">10</td><td>Topic selection table and the scenario record with its hypothesis</td></tr>
+<tr><td>Selection of Tools and Resources</td><td style="text-align:right;white-space:nowrap">15</td><td>Requirements by category, with each tool tied to the step that uses it</td></tr>
+<tr><td>Laboratory Environment Design</td><td style="text-align:right;white-space:nowrap">15</td><td>Workflow diagram and the configuration table with reasons</td></tr>
+<tr><td>Technical Procedure Development</td><td style="text-align:right;white-space:nowrap">25</td><td>The eleven required elements, with the commands the examiner runs</td></tr>
+<tr><td>Practical Implementation</td><td style="text-align:right;white-space:nowrap">15</td><td>Six implementation steps, the evidence each needs, and actual versus expected</td></tr>
+<tr><td>Verification and Troubleshooting</td><td style="text-align:right;white-space:nowrap">10</td><td>Troubleshooting table and the peer validation record</td></tr>
+<tr><td>Documentation and Presentation</td><td style="text-align:right;white-space:nowrap">10</td><td>Manual structure per handbook 3.9 and the appendix contents</td></tr>
+<tr class="tot"><td>Total</td><td style="text-align:right">100</td><td>Every criterion above has a named section in this page.</td></tr>
+</table>
+<h3 class="crit">Laboratory Scenario and Objective <em>10 marks</em></h3>
+<p>One topic must be selected from the six the activity allows. The table records the choice and what each option demands of the laboratory, so the choice is justified rather than assumed.</p>
+<table>
+<tr><th>Topic</th><th>Core artefact set</th><th>Principal tools</th><th>Selected</th></tr>
+<tr><td>Disk and file system forensics</td><td>Partition layout, file metadata, deleted entries, unallocated space</td><td>FTK Imager, Autopsy, The Sleuth Kit</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>mark one</span></td></tr>
+<tr><td>Memory forensics</td><td>Process list, network connections, injected code, registry hives in memory</td><td>Volatility 3, memory acquisition driver</td><td></td></tr>
+<tr><td>Windows artefact analysis</td><td>Event logs, registry, prefetch, shellbags, USB history</td><td>Eric Zimmerman's tools, Autopsy</td><td></td></tr>
+<tr><td>Network forensics</td><td>Packet captures, flow records, protocol reconstruction</td><td>Wireshark, tshark, tcpdump</td><td></td></tr>
+<tr><td>Email forensics</td><td>Headers, message store, attachments, transport logs</td><td>Header analysis, mail store parsers</td><td></td></tr>
+<tr><td>Mobile device forensics</td><td>Application databases, location records, backups</td><td>Vendor-supported extraction, SQLite tooling</td><td></td></tr>
+</table>
+<h4>Scenario</h4>
+<p>The scenario below is the example given in handbook 3.6 Task 2, kept because it produces a testable hypothesis and a clean, authorized dataset. It must be replaced or confirmed as the team's own scenario before submission, and every case identifier in it must match the dataset actually used.</p>
+<table>
+<tr><th>Element</th><th>Value</th></tr>
+<tr><td>Case identifier</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>e.g. DF-2026-01</span></td></tr>
+<tr><td>Situation</td><td>A company suspects that an employee copied confidential files to an external storage device before leaving the organization.</td></tr>
+<tr><td>Investigation hypothesis</td><td>Confidential files were copied to removable media and the copies were removed from the host. The hypothesis can be supported or refuted by the artefacts; it is not a conclusion.</td></tr>
+<tr><td>Dataset</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>image name, source, size, and where it was obtained (instructor-provided or generated)</span></td></tr>
+<tr><td>Scope and authorization</td><td>Examination of the provided image only. No live system, account or network is accessed.</td></tr>
+<tr><td>Laboratory objective</td><td>Produce a reproducible procedure that identifies potentially relevant files, access timestamps, deleted files and related artefacts in the image, and records whether the results support or refute the hypothesis.</td></tr>
+</table>
+
+<h3 class="crit">Selection of Tools and Resources <em>15 marks</em></h3>
+<p>Requirements are listed by category, as handbook 3.6 Task 3 requires, and each tool is tied to the step that uses it. Versions are recorded because a laboratory instruction that cannot be repeated on a stated version is not reproducible.</p>
+<table>
+<tr><th>Category</th><th>Requirement</th><th>Purpose in this laboratory</th></tr>
+<tr><td>Hardware</td><td>Examination host, 4 CPU cores or more, 8 GB RAM or more (16 GB for memory analysis), evidence drive with capacity of at least twice the dataset, hardware write blocker</td><td>Examination capacity, and preventing writes to the source device</td></tr>
+<tr><td>Operating system</td><td>SIFT Workstation, or Ubuntu with the forensic packages installed; Windows host only if FTK Imager is used for acquisition</td><td>Provides the toolset and a known, documented environment</td></tr>
+<tr><td>Forensic software</td><td>FTK Imager or dc3dd/ewfacquire; Autopsy; The Sleuth Kit; Volatility 3 (if memory); Wireshark (if network); Eric Zimmerman's tools (if Windows artefacts)</td><td>Acquisition, examination, analysis, and artefact recovery</td></tr>
+<tr><td>Verification utilities</td><td>sha256sum, hashdeep, md5deep</td><td>Integrity verification before and after examination</td></tr>
+<tr><td>Evidence sample</td><td>Instructor-approved forensic image or dataset; a memory capture if the memory topic is chosen</td><td>The object of examination; must never be a personal or production device</td></tr>
+<tr><td>Storage</td><td>Evidence store sized for the raw image plus the working copy plus case output; write-once or versioned storage preferred</td><td>Preserves the acquired image and the examination record</td></tr>
+<tr><td>Isolation</td><td>Host disconnected from production networks; virtual machines with snapshots; no shared folders holding evidence</td><td>Prevents contamination and accidental disclosure</td></tr>
+</table>
+<p class="small">Tool sources: Autopsy and The Sleuth Kit (sleuthkit.org, autopsy.com), SIFT Workstation (sans.org/tools/sift-workstation), Volatility (volatilityfoundation.org), Wireshark (wireshark.org). Versions used: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>exact version numbers from the laboratory host</span></p>
+
+<h3 class="crit">Laboratory Environment Design <em>15 marks</em></h3>
+<p>The design keeps one rule visible at every step: the source is never written to, and every copy is hashed. The workflow below is the architecture diagram required by handbook 3.7 item 4.</p>
+<div class="flow"><div>Source device or image</div><i>&#8594;</i><div>Write blocker</div><i>&#8594;</i><div>Acquisition to evidence store</div><i>&#8594;</i><div>Hash and record</div><i>&#8594;</i><div>Working copy</div><i>&#8594;</i><div>Examination</div><i>&#8594;</i><div class="act">Verified report</div></div>
+<table>
+<tr><th>Design element</th><th>Configuration</th><th>Why it is required</th></tr>
+<tr><td>Examination host</td><td>Dedicated VM or workstation, snapshotted before the exercise, no production network access</td><td>Contamination control; the snapshot makes a clean re-run possible</td></tr>
+<tr><td>Write protection</td><td>Hardware write blocker for physical devices; for image files, work only on a copy and mount read-only</td><td>Prevents alteration of the source, which is the first ACPO principle</td></tr>
+<tr><td>Evidence store</td><td>Separate volume, write-once or versioned, access restricted to the team</td><td>Preserves the acquired image and its hash record unaltered</td></tr>
+<tr><td>Working copy</td><td>Second copy used for examination; the acquired image is never opened directly</td><td>A corrupted working copy does not cost the evidence</td></tr>
+<tr><td>Case folder layout</td><td><code>case/</code> with <code>01-acquisition</code>, <code>02-hashes</code>, <code>03-examination</code>, <code>04-output</code>, <code>05-report</code></td><td>Makes the record navigable by a second examiner</td></tr>
+<tr><td>Documentation</td><td>Command log written as the work happens, with timestamps in UTC</td><td>Reproducibility and a defensible record</td></tr>
+</table>
+<div class="fill"><b>Fill</b>Screenshots of the environment: host configuration, write blocker detection, case folder tree. These are handbook 3.7 items 4 and 6 and they carry marks under Documentation.</div>
+
+<h3 class="crit">Technical Procedure Development <em>25 marks</em></h3>
+<p>The instruction contains the eleven elements required by handbook 3.6 Task 4. Elements 1 to 6 are the sections above and below; the executable steps are given here with the commands the examiner runs.</p>
+<h4>1. Evidence description and recording</h4>
+<pre><b># record the device before touching it</b>
+lsblk -o NAME,MODEL,SERIAL,SIZE,RO,TYPE
+udevadm info --query=all --name=/dev/sdb | head -20</pre>
+<h4>2. Acquisition with on-the-fly hashing</h4>
+<pre><b># dc3dd writes the image and the hash in one pass</b>
+sudo dc3dd if=/dev/sdb of=/evidence/DF-2026-01/DF-2026-01.dd \
+  hash=sha256 hashlog=/evidence/DF-2026-01/acquisition.sha256 \
+  log=/evidence/DF-2026-01/acquisition.log bs=512 conv=noerror,sync
+
+<b># or an E01 container, which stores metadata and compression</b>
+sudo ewfacquire /dev/sdb -t /evidence/DF-2026-01/DF-2026-01 \
+  -C "DF-2026-01" -D "examination copy" -e "examiner name" -d sha256</pre>
+<h4>3. Verification of the acquired image</h4>
+<pre>sha256sum /evidence/DF-2026-01/DF-2026-01.dd | tee /evidence/DF-2026-01/verification.sha256
+<b># the two hashes must match; record both in the chain of custody</b></pre>
+<h4>4. Examination of the image with The Sleuth Kit</h4>
+<pre>mmls DF-2026-01.dd                        <b># partition layout and offsets</b>
+fls -r -m / -o 2048 DF-2026-01.dd > bodyfile.txt
+mactime -b bodyfile.txt -d -z UTC > timeline.csv
+tsk_recover -o 2048 DF-2026-01.dd recovered/   <b># recover deleted entries</b></pre>
+<h4>5. Examination in Autopsy</h4>
+<p>Create the case with the case identifier, add the image as a data source, select the ingest modules required by the hypothesis (recent activity, hash lookup, keyword search, file type identification), and export the report. Record the ingest module set, because it defines what was and was not looked for.</p>
+<h4>6. Interpretation against the hypothesis</h4>
+<table>
+<tr><th>Artefact</th><th>What it can show</th><th>What it cannot show on its own</th></tr>
+<tr><td>File creation and modification times</td><td>When a file appeared in the file system</td><td>Who created it, or that it was copied to removable media</td></tr>
+<tr><td>Deleted entries and unallocated space</td><td>That a file existed and was removed</td><td>Intent, or the destination of a copy</td></tr>
+<tr><td>USB device history (if the topic includes Windows artefacts)</td><td>That a removable device was attached, and when</td><td>Which files were written to it, without further artefact correlation</td></tr>
+<tr><td>Shellbags, jump lists, link files</td><td>User interaction with folders and files</td><td>Attribution to a named person without account evidence</td></tr>
+</table>
+<h4>7. Verification procedure</h4>
+<p>Re-hash the working copy after examination; a change means the examination altered the copy and the step must be re-run on a fresh copy. Then hand the instruction to another team, which follows it with no undocumented help, as handbook 3.6 Task 6 requires. Their record of completed steps, problems, missing instructions and result differences becomes the revision log below.</p>
+
+<h3 class="crit">Practical Implementation <em>15 marks</em></h3>
+<p>Implementation follows the six steps of handbook 3.6 Task 5. Each step needs its evidence item, because marks are awarded for the record, not for the intention.</p>
+<table>
+<tr><th>Step</th><th>Action</th><th>Evidence to capture</th><th>Status</th></tr>
+<tr><td>1</td><td>Prepare the laboratory environment</td><td>Host specification, tool versions, snapshot taken</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>2</td><td>Load the authorized dataset</td><td>Image name, size, source, acquisition hash</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>3</td><td>Execute the documented procedures</td><td>Command log with timestamps, in order</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>4</td><td>Capture relevant screenshots</td><td>Figure 2.1 to Figure 2.n, each with a caption naming the step it proves</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>5</td><td>Record commands and configurations</td><td>The command block above, with the values actually used</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>6</td><td>Compare actual results against expected</td><td>The table below, filled from the run</td><td><span class="st p">To capture</span></td></tr>
+</table>
+<table>
+<tr><th>Step</th><th>Expected result</th><th>Actual result</th><th>Difference and explanation</th></tr>
+<tr><td>Acquisition</td><td>Image size equals device capacity; hash recorded twice and identical</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>observed values</span></td><td></td></tr>
+<tr><td>Partition mapping</td><td>Offsets match the documented layout of the dataset</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>observed</span></td><td></td></tr>
+<tr><td>File listing and timeline</td><td>Timeline ordered, timezone stated, entry count recorded</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>observed</span></td><td></td></tr>
+<tr><td>Deleted file recovery</td><td>Recovered entries listed with inode and path where available</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>observed</span></td><td></td></tr>
+<tr><td>Autopsy ingest</td><td>Ingest completes without errors; report exported</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>observed</span></td><td></td></tr>
+</table>
+<div class="fill"><b>Fill</b>Figure 2.1 to Figure 2.n. This section cannot be completed from a design: it is the record of your own run, and it is where the 15 implementation marks sit.</div>
+
+<h3 class="crit">Verification and Troubleshooting <em>10 marks</em></h3>
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Action</th></tr>
+<tr><td>Source device visible as writable</td><td>Write blocker not engaged, or kernel ignoring the block</td><td>Stop. Re-check <code>blockdev --setro</code> and <code>hdparm -r1</code>; verify with a test write that must fail</td></tr>
+<tr><td>Image hash differs from the acquisition hash</td><td>Working copy altered, or the image was opened read-write</td><td>Discard the copy, re-acquire from the source, record the incident in the log</td></tr>
+<tr><td>Partition offsets wrong, files unreadable</td><td>Sector size assumption or a partition offset misread from <code>mmls</code></td><td>Re-read the offset from <code>mmls</code>; confirm the file system type before listing</td></tr>
+<tr><td>Timestamps shifted by hours</td><td>Timezone of the source not recorded, or local time used in the timeline</td><td>Normalize to UTC, state the conversion, keep the original value in the record</td></tr>
+<tr><td>Autopsy ingest fails or stalls</td><td>Insufficient memory, unsupported file system, corrupt image segment</td><td>Verify the image hash, raise the heap size, re-ingest into a clean case</td></tr>
+<tr><td>Recovered files empty or truncated</td><td>Fragmented or overwritten clusters</td><td>Report as partial recovery; do not present a fragment as a complete file</td></tr>
+</table>
+<h4>Peer validation record (handbook 3.6 Task 6)</h4>
+<table>
+<tr><th>Item</th><th>Record</th></tr>
+<tr><td>Validating team and date</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>team, date</span></td></tr>
+<tr><td>Steps completed without help</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>list</span></td></tr>
+<tr><td>Technical problems encountered</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>list</span></td></tr>
+<tr><td>Missing or ambiguous instructions</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>list, with the section number that needs rewriting</span></td></tr>
+<tr><td>Differences between expected and actual results</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>list</span></td></tr>
+<tr><td>Revision made in response</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>what changed in the manual, and where</span></td></tr>
+</table>
+
+<h3 class="crit">Documentation and Presentation <em>10 marks</em></h3>
+<p>The manual follows handbook 3.9: laboratory overview, learning objectives, investigation scenario, required hardware and software, laboratory architecture, evidence description, laboratory configuration, step-by-step procedures, results and technical analysis, verification procedures, troubleshooting, conclusion, references, and appendices for screenshots, commands and configurations. Recommended length is 10 to 15 pages excluding appendices, which means the appendix is where the screenshots and command output belong.</p>
+<table>
+<tr><th>Item</th><th>Requirement</th><th>Location</th></tr>
+<tr><td>Laboratory manual</td><td>10 to 15 pages, following 3.9</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>PDF link</span></td></tr>
+<tr><td>Demonstration</td><td>Short live or recorded demonstration</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>link or date</span></td></tr>
+<tr><td>Appendix</td><td>Screenshots, command output, configurations</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>appendix reference</span></td></tr>
+</table>
+
+<h3 class="crit">Actual findings, assumptions and recommendations <em>handbook 1.4</em></h3>
+<div class="fwrap">
+<div class="far f"><h4>Actual findings (verified)</h4><ul>
+<li>The laboratory design uses only tools named in the activity's required resources: Autopsy, The Sleuth Kit, FTK Imager, Volatility, Wireshark, SIFT Workstation.</li>
+<li>Acquisition, hashing and verification are specified as separate, recorded steps, so integrity is demonstrated rather than asserted.</li>
+<li>The procedure states the eleven elements handbook 3.6 Task 4 requires.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>add the findings from your own run, each one tied to a figure or a log line</p></div>
+<div class="far a"><h4>Assumptions</h4><ul>
+<li>That the dataset provided is authorized for examination and contains no personal data requiring special handling.</li>
+<li>That the examining host has the tool versions recorded above; a different version may change output formatting.</li>
+<li>That the scenario's hypothesis is testable from the artefacts available in the image. If it is not, the instruction must say so rather than imply a result.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own assumptions, including any made about the dataset</p></div>
+<div class="far r"><h4>Recommendations</h4><ul>
+<li>Snapshot the host before every run so a failed attempt costs no more than a revert.</li>
+<li>Keep the acquired image closed for the whole exercise; examine the working copy only.</li>
+<li>Record the ingest module set in the report, because it defines the limits of what was examined.</li>
+<li>Run the peer validation before writing the final manual, not after.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own recommendations from the validation record</p></div>
+</div>
+
+<h4>Expected outputs (handbook 3.7)</h4>
+<table>
+<tr><th>Required output</th><th>Status</th></tr>
+<tr><td>Complete laboratory instruction manual</td><td><span class="st p">Structure ready, to attach</span></td></tr>
+<tr><td>Laboratory scenario and investigation objectives</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Hardware and software requirements</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Laboratory architecture or workflow diagram</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Step-by-step technical procedures</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Screenshots and command outputs</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>Forensic examination results</td><td><span class="st p">To add from your run</span></td></tr>
+<tr><td>Verification and troubleshooting documentation</td><td><span class="st p">Structure ready, record to add</span></td></tr>
+<tr><td>Evidence of peer testing and improvements</td><td><span class="st p">Structure ready, record to add</span></td></tr>
+<tr><td>Short demonstration of the laboratory</td><td><span class="st p">To arrange</span></td></tr>
+</table>
+</section>
+<section id="a3" class="act rv">
+<span class="n">ACTIVITY 03 · RUBRIC 4.9 · 100 MARKS · WEIGHT 30%</span>
+<h2>Digital Forensic Investigation of the 6th of October District Advertising Incident</h2>
+<p class="lead">Investigate the reported incident involving advertisements displayed in the 6th of October District from the perspective of a Digital Forensics Investigator: gather available information, identify potential digital evidence, reconstruct the incident timeline, and prepare an evidence-based investigation report.</p>
+<div class="meta"><span>Case-based investigation</span><span>8 to 10 hours</span><span>Teams of 3 to 4</span><span>Advanced</span><span>Report 12 to 18 pages</span></div>
+<p class="small">Team members and IDs: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>names and IDs</span></p>
+<div class="note">The activity brief provides no date, no technical details, no named advertising system and no confirmed cause. Nothing in this section asserts what happened. Where a fact is not yet established from a cited source, it stays a question or an assumption, and it is labelled as one.</div>
+
+<h4>Learning outcomes (handbook 4.3)</h4>
+<p class="small">By completing this activity I should be able to: (1) collect and evaluate information from multiple digital sources; (2) identify potential sources of digital evidence associated with the incident; (3) develop an evidence acquisition and preservation plan; (4) construct a chronological incident timeline; (5) analyze available evidence to identify possible attack scenarios; (6) prepare a structured digital forensic investigation report.</p>
+<h4>Rubric alignment (handbook 4.9)</h4>
+<table>
+<tr><th>Criterion</th><th style="text-align:right">Marks</th><th>Where it is answered</th></tr>
+<tr><td>Incident Research and Information Gathering</td><td style="text-align:right;white-space:nowrap">15</td><td>The seven required questions, the source register and the gathering method</td></tr>
+<tr><td>Source Reliability and Evidence Evaluation</td><td style="text-align:right;white-space:nowrap">10</td><td>Rating scheme, corroboration rule, and the treatment of conflicts</td></tr>
+<tr><td>Digital Evidence Identification</td><td style="text-align:right;white-space:nowrap">20</td><td>Seven-source matrix with custodian, collection requirement and forensic value</td></tr>
+<tr><td>Evidence Acquisition and Preservation Planning</td><td style="text-align:right;white-space:nowrap">15</td><td>Eight-field plan, order of collection, chain of custody and principles applied</td></tr>
+<tr><td>Timeline Reconstruction</td><td style="text-align:right;white-space:nowrap">15</td><td>T1 to T4 structure, confidence levels and the uncertainties that must be stated</td></tr>
+<tr><td>Technical Hypothesis Analysis</td><td style="text-align:right;white-space:nowrap">15</td><td>Four hypotheses with mechanism, supporting and contradicting evidence, and logs to examine</td></tr>
+<tr><td>Final Report and Presentation</td><td style="text-align:right;white-space:nowrap">10</td><td>Report structure per handbook 4.10 and the appendices</td></tr>
+<tr class="tot"><td>Total</td><td style="text-align:right">100</td><td>Every criterion above has a named section in this page.</td></tr>
+</table>
+<h3 class="crit">Incident Research and Information Gathering <em>15 marks</em></h3>
+<p>Seven questions must be answered from sources before any technical analysis means anything: when did it occur, where, what was displayed, which displays or platforms were reportedly involved, what did official authorities publish, what photographs or video exist, and are the reports in conflict.</p>
+<p>The source register below is the required record. Each row carries the source identifier used later in the timeline and in the hypothesis analysis, so a claim can always be traced back to the source that supports it.</p>
+<table>
+<tr><th>Source ID</th><th>Source name</th><th>Publication date</th><th>Information obtained</th><th>URL and access date</th><th>Reliability</th></tr>
+<tr><td>S01</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>outlet and article</span></td><td></td><td></td><td></td><td><span class="st p">To assess</span></td></tr>
+<tr><td>S02</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>official statement, if one exists</span></td><td></td><td></td><td></td><td><span class="st p">To assess</span></td></tr>
+<tr><td>S03</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>public photograph or video</span></td><td></td><td></td><td></td><td><span class="st p">To assess</span></td></tr>
+<tr><td>S04</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>social media post</span></td><td></td><td></td><td></td><td><span class="st p">To assess</span></td></tr>
+</table>
+<div class="fill"><b>Fill</b>at least four real sources with URL and access date. Preserve each one: save the page, hash the saved copy, and record the Wayback Machine link where one exists. A source that changes or disappears after the report is written cannot support a finding.</div>
+<h4>Gathering method</h4>
+<table>
+<tr><th>Step</th><th>Action</th><th>What it produces</th></tr>
+<tr><td>1</td><td>Search news archives and official channels for the district, the advertising displays, and the reported dates</td><td>Candidate sources, with publication dates</td></tr>
+<tr><td>2</td><td>Capture each source: saved page or image, hash, access timestamp, archive link</td><td>Preserved, verifiable copies</td></tr>
+<tr><td>3</td><td>Extract only what the source states, quoted, with the date it states it</td><td>Facts separated from inference</td></tr>
+<tr><td>4</td><td>Log conflicts between sources instead of resolving them silently</td><td>An honest uncertainty record</td></tr>
+</table>
+<p class="small">Collection is limited to publicly available material. No system, account or device associated with the incident is accessed, and no attempt is made to obtain non-public data. This is the legal and ethical boundary stated in handbook 4.5.</p>
+
+<h3 class="crit">Source Reliability and Evidence Evaluation <em>10 marks</em></h3>
+<p>Every source is rated on two axes: the standing of the source, and the independence of its information. A news outlet repeating a single social media post is not independent corroboration, and a rating that does not say so overstates the evidence.</p>
+<table>
+<tr><th>Rating</th><th>Meaning</th><th>Example of use in this case</th></tr>
+<tr><td><b>High</b></td><td>Official statement, or a record produced by the operator of the affected system, with a date</td><td>An authority statement naming the displays and the date</td></tr>
+<tr><td><b>Medium</b></td><td>Established outlet reporting its own observation, or a photograph with verifiable capture metadata</td><td>An article with its own photograph of the display</td></tr>
+<tr><td><b>Low</b></td><td>Unverified social media content, reposted material, or a report whose only source is another report</td><td>A post with no location or time evidence</td></tr>
+</table>
+<p>Corroboration rule applied in this investigation: a fact is treated as established only when two independent sources agree, or when one official source states it. Where only one low-rated source supports a claim, the claim stays a report, not a fact.</p>
+<div class="fill"><b>Fill</b>the reliability column for every row of the register, plus one paragraph on the conflicts you found between sources and how you handled them.</div>
+
+<h3 class="crit">Digital Evidence Identification <em>20 marks</em></h3>
+<p>This matrix is the analytical core of the activity: it converts a reported incident into the specific systems, records and custodians that would hold the answer. It is written from the systems outward, not from the hypothesis inward, so a hypothesis cannot hide evidence that would contradict it.</p>
+<table>
+<tr><th>Evidence source</th><th>Potential evidence</th><th>Investigative purpose</th><th>Custodian</th><th>Collection requirement</th><th>Preservation consideration</th><th>Expected forensic value</th></tr>
+<tr><td>Advertising management platform</td><td>User activity logs, content change history, upload records, audit trail</td><td>Establish what content was scheduled and by which account</td><td>Platform operator or the organisation's marketing administrator</td><td>Formal request to the platform; exported logs with timezone stated</td><td>Logs roll over; request export before retention expires</td><td>High: direct record of content change</td></tr>
+<tr><td>Display controller or media player</td><td>System logs, configuration, local media files, playback history</td><td>Show whether the device displayed content it was not configured to display</td><td>Site operator or facilities contractor</td><td>Physical or remote acquisition of the device storage, with write protection</td><td>Power state matters: preserve before reboot; volatile data first</td><td>High: local evidence of what was actually shown</td></tr>
+<tr><td>Network devices</td><td>Firewall, proxy and connection logs, DHCP leases, DNS queries</td><td>Identify connections to unexpected hosts at the relevant time</td><td>Network or hosting provider</td><td>Log export with UTC timestamps and device clock offset recorded</td><td>Short retention; clock drift must be documented</td><td>Medium to high: supports or refutes remote compromise</td></tr>
+<tr><td>User accounts</td><td>Authentication records, MFA events, session logs, password reset history</td><td>Test the credential compromise hypothesis</td><td>Identity provider or platform</td><td>Export of authentication events for the relevant accounts and window</td><td>Requires authorization; personal data minimisation applies</td><td>High: distinguishes credential misuse from insider action</td></tr>
+<tr><td>CCTV systems</td><td>Recorded footage of the display and of physical access to controllers</td><td>Establish physical activity and whether anyone accessed a controller</td><td>Site owner or security contractor</td><td>Export with time synchronisation reference</td><td>Typically overwritten within days to weeks; highest urgency</td><td>Medium: physical access evidence, not content evidence</td></tr>
+<tr><td>Public photographs and video</td><td>Images of the displayed content, capture timestamps, metadata where present</td><td>Establish what was displayed and when it was first seen publicly</td><td>Public, held by the original poster</td><td>Download with hash, preserve original file where offered</td><td>Metadata is often stripped by platforms; note that limitation</td><td>Medium: corroborates content and first-report time</td></tr>
+<tr><td>Social media</td><td>Posts, timestamps, edits, geolocation where published</td><td>Establish the public reporting timeline</td><td>Public, held by the platform</td><td>Screenshot plus archive link, hash of the capture</td><td>Posts can be edited or deleted; capture immediately</td><td>Low to medium: timeline evidence</td></tr>
+</table>
+<div class="fill"><b>Fill</b>for each source you can actually reach, record who the custodian is in this case and whether the evidence is available, requested, refused or unavailable. An honestly recorded "unavailable" scores better than an invented log.</div>
+
+<h3 class="crit">Evidence Acquisition and Preservation Planning <em>15 marks</em></h3>
+<p>Each evidence item gets a record with the eight fields handbook 4.7 Task 4 requires. The plan is written before collection, because a plan written afterwards describes what happened rather than what should have happened.</p>
+<table>
+<tr><th>Field</th><th>Content required</th></tr>
+<tr><td>Evidence identification number</td><td>A stable identifier, e.g. <code>E-01</code>, used in the chain of custody, the timeline and the report</td></tr>
+<tr><td>Source system</td><td>The system named in the matrix above</td></tr>
+<tr><td>Evidence description</td><td>What the item is, in one line, precise enough for someone else to identify it</td></tr>
+<tr><td>Authorized collection method</td><td>The method and the basis of authority: consent, operator request, or legal process</td></tr>
+<tr><td>Collection date and time</td><td>UTC, with the local time recorded alongside if the source uses local time</td></tr>
+<tr><td>Responsible investigator</td><td>Named person accountable for the collection</td></tr>
+<tr><td>Integrity verification method</td><td>SHA-256 of the acquired item, recorded at acquisition and re-checked after transfer</td></tr>
+<tr><td>Storage and preservation</td><td>Where it is held, who can access it, and the retention rule</td></tr>
+</table>
+<h4>Order of collection</h4>
+<p>Collection follows volatility: memory and live session data before disk, disk before logs held elsewhere, logs before archived material. RFC 3227 sets out the same principle for evidence collection and archiving, and it is the reason a controller is preserved before it is rebooted.</p>
+<h4>Chain of custody</h4>
+<p>Every transfer of every item is recorded with time, from, to, purpose and hash. The chain of custody tool in the Live Lab below produces exactly this record and can be exported while the work is in progress.</p>
+<table>
+<tr><th>Principles applied</th><th>Source</th></tr>
+<tr><td>No action changes the data; where a change is unavoidable, it must be explained and its effect accounted for</td><td>ACPO good practice principles for digital evidence</td></tr>
+<tr><td>Identification, collection, acquisition and preservation of digital evidence follow documented, repeatable methods</td><td>ISO/IEC 27037:2012</td></tr>
+<tr><td>Order of volatility governs collection sequence</td><td>RFC 3227</td></tr>
+<tr><td>Forensic techniques are integrated into incident response in a defined sequence</td><td>NIST SP 800-86</td></tr>
+</table>
+<div class="fill"><b>Fill</b>the eight fields for each evidence item you plan to collect, and the chain of custody entries for anything you actually collected. If collection was not possible, say so and state what would have been needed.</div>
+
+<h3 class="crit">Timeline Reconstruction <em>15 marks</em></h3>
+<p>The timeline is built from source-stated times only, normalized to a single timezone, with the original value kept beside it. Each entry names its source identifier and a confidence level, so a reader can see how thin the support is for any single point.</p>
+<table>
+<tr><th>ID</th><th>Timestamp (UTC)</th><th>Event</th><th>Source</th><th>Confidence</th><th>Note</th></tr>
+<tr><td>T1</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td>Earliest verifiable event</td><td></td><td>High / Medium / Low</td><td></td></tr>
+<tr><td>T2</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td>Reported incident activity</td><td></td><td></td><td></td></tr>
+<tr><td>T3</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td>Public discovery or reporting</td><td></td><td></td><td></td></tr>
+<tr><td>T4</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td>Official response, if documented</td><td></td><td></td><td></td></tr>
+</table>
+<h4>Uncertainties that must be stated</h4>
+<ul>
+<li>Clock offset: device clocks drift and are rarely in UTC. Any device-sourced timestamp needs its offset recorded, or it is only good to within that offset.</li>
+<li>Publication versus occurrence: a news report's publication time is not the time of the event, and the gap can be hours or days.</li>
+<li>Platform metadata: many platforms strip capture time from uploaded images, so a photograph's time may be unknown even when its content is clear.</li>
+<li>Conflicting accounts: where two sources give different times for the same event, both entries stay in the timeline with their sources, and the conflict is reported rather than resolved by preference.</li>
+</ul>
+
+<h3 class="crit">Technical Hypothesis Analysis <em>15 marks</em></h3>
+<p>Four explanations are analysed. Each is treated as a hypothesis with evidence that would support it and evidence that would contradict it, because a hypothesis that cannot be contradicted is not being tested. None of the four is declared confirmed.</p>
+<table>
+<tr><th>Hypothesis</th><th>Proposed mechanism</th><th>Evidence that would support it</th><th>Evidence that would contradict it</th><th>Systems and logs to examine</th><th>Additional information required</th></tr>
+<tr><td><b>H1. Compromised content management or ad management platform</b></td><td>An attacker with access to the platform replaced scheduled content, so the display showed content that was legitimately delivered by the platform</td><td>Unauthorized content change in the platform audit log; logins from new locations; new publishing accounts; content scheduled outside working hours</td><td>No change in the platform audit trail; content identical to what the operator published; display showed content never stored in the platform</td><td>Platform audit and access logs, publishing history, account and API key records</td><td>Platform log export covering the window, with timezone</td></tr>
+<tr><td><b>H2. Credential compromise</b></td><td>Valid credentials were used by someone other than their owner, either directly or through a token or API key</td><td>Successful authentication from an unusual location or device; MFA fatigue or repeated prompts; new API key created; session from an unfamiliar user agent</td><td>All sessions attributable to known devices; MFA satisfied normally; no new keys or tokens</td><td>Identity provider logs, MFA events, session records, API key inventory</td><td>Authentication export for the accounts and window; device inventory</td></tr>
+<tr><td><b>H3. Compromised display controller or player</b></td><td>The controller was accessed locally or remotely and its configuration or local media was altered, so it displayed content that never came from the platform</td><td>Unexpected configuration change; new or modified local media files; remote access sessions at the relevant time; the device reachable from an untrusted network</td><td>Controller configuration unchanged; content traceable to a platform delivery; device isolated from any network</td><td>Controller system logs, configuration history, local storage, remote access records, network exposure</td><td>Device access or forensic image; configuration baseline</td></tr>
+<tr><td><b>H4. Insider activity or operational error</b></td><td>A person with legitimate access published or displayed the content, or a scheduled campaign, test or template was activated in error</td><td>Change made by a legitimate account during normal duties; a test campaign or template matching the content; change record or maintenance window</td><td>No legitimate account active in the window; content inconsistent with any template or campaign; access logs show nobody on site</td><td>Change management records, staff access logs, platform publishing history, CCTV</td><td>Change and maintenance records; staff rota; CCTV export</td></tr>
+</table>
+<p>Method note: the hypotheses are not mutually exclusive. H1 and H2 commonly appear together, and H4 can coexist with H3. The analysis is structured to identify which combination the evidence supports, not to pick one winner.</p>
+<div class="fill"><b>Fill</b>for each hypothesis, your assessment of whether the available evidence supports, contradicts or cannot address it, and what the single most decisive missing artefact would be. Do not write "confirmed" for any hypothesis without a cited artefact.</div>
+
+<h3 class="crit">Final Report and Presentation <em>10 marks</em></h3>
+<p>The report follows handbook 4.10: executive summary; incident background; information gathering and source evaluation; incident classification; digital evidence identification; evidence acquisition and preservation plan; chain of custody; incident timeline reconstruction; technical hypothesis analysis; investigation findings; evidence gaps and limitations; security recommendations; conclusion; references; appendices. Recommended length is 12 to 18 pages excluding appendices.</p>
+<table>
+<tr><th>Output</th><th>Requirement</th><th>Location</th></tr>
+<tr><td>Investigation report</td><td>12 to 18 pages, following 4.10</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>PDF link</span></td></tr>
+<tr><td>Team presentation</td><td>Case narrative, evidence, hypotheses, recommendations</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>deck link</span></td></tr>
+<tr><td>Appendices</td><td>Source captures, hashes, chain of custody records, log extracts</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>appendix reference</span></td></tr>
+</table>
+
+<h3 class="crit">Actual findings, assumptions and recommendations <em>handbook 1.4</em></h3>
+<div class="fwrap">
+<div class="far f"><h4>Actual findings (verified)</h4><ul>
+<li>Established incident facts: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>only facts corroborated by two independent sources, or stated by an official source, each with its source ID</span></li>
+<li>Identified digital evidence: the seven source types in the matrix above, with the availability recorded for each.</li>
+</ul><p class="small">Nothing in this section is asserted until the source register supports it. At present the case has no established fact beyond what the brief itself states.</p></div>
+<div class="far a"><h4>Assumptions</h4><ul>
+<li>That the incident involved content displayed on networked advertising displays, which is what the brief implies but does not state.</li>
+<li>That the relevant logs still exist; retention periods for platform and controller logs are often shorter than the investigation.</li>
+<li>That public sources report the incident accurately enough to date it, which must be tested rather than assumed.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own assumptions, each marked as confirmed, dropped, or still open</p></div>
+<div class="far r"><h4>Recommendations</h4><ul>
+<li>Request preservation of platform, controller and network logs immediately, before analysing anything, because retention is the binding constraint.</li>
+<li>Preserve the display controller before it is rebooted or reset, even if the content is already gone from the screen.</li>
+<li>Require change records and dual approval for display content, which addresses H1 and H4 at the same time.</li>
+<li>Segment display controllers from general networks and restrict remote access, which removes the most direct path in H3.</li>
+<li>Keep an inventory of who holds platform accounts and API keys, with MFA enforced, which is the control H2 depends on.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own recommendations, tied to the hypothesis each one addresses</p></div>
+</div>
+
+<h4>Expected outputs (handbook 4.8)</h4>
+<table>
+<tr><th>Required output</th><th>Status</th></tr>
+<tr><td>Incident background and information-gathering report</td><td><span class="st p">Structure ready, sources to add</span></td></tr>
+<tr><td>Source register and reliability assessment</td><td><span class="st p">Structure ready, ratings to add</span></td></tr>
+<tr><td>Incident classification</td><td><span class="st p">To complete</span></td></tr>
+<tr><td>Digital evidence identification matrix</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Evidence collection and preservation plan</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Chain-of-custody documentation template</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Chronological incident timeline</td><td><span class="st p">Structure ready, events to add</span></td></tr>
+<tr><td>Technical hypothesis analysis</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Digital forensic investigation report</td><td><span class="st p">To attach</span></td></tr>
+<tr><td>Team presentation</td><td><span class="st p">To attach</span></td></tr>
+</table>
+</section>
+<section id="a4" class="act rv">
+<span class="n">ACTIVITY 04 · RUBRIC 5.8 · 100 MARKS · WEIGHT 25%</span>
+<h2>Storage Media Sanitization Based on NIST SP 800-88</h2>
+<p class="lead">Analyze and apply the media sanitization principles defined in NIST SP 800-88: select an appropriate method for a storage device, perform a controlled sanitization exercise, verify the result, and prepare a formal sanitization record.</p>
+<div class="meta"><span>Standards-based technical analysis</span><span>6 to 8 hours</span><span>Teams of 2 to 3</span><span>Intermediate to advanced</span><span>Report 8 to 12 pages</span></div>
+<p class="small">Team members and IDs: <span class="fill" style="display:inline-block;margin:0"><b>Fill</b>names and IDs</span></p>
+
+<h4>Learning outcomes (handbook 5.3)</h4>
+<p class="small">By completing this activity I should be able to: (1) explain the purpose and requirements of NIST SP 800-88; (2) differentiate between Clear, Purge and Destroy; (3) identify appropriate sanitization methods for different storage technologies; (4) implement an appropriate sanitization procedure in a controlled environment; (5) evaluate sanitization verification results; (6) prepare a formal media sanitization record.</p>
+<h4>Rubric alignment (handbook 5.8)</h4>
+<table>
+<tr><th>Criterion</th><th style="text-align:right">Marks</th><th>Where it is answered</th></tr>
+<tr><td>Understanding of NIST SP 800-88</td><td style="text-align:right;white-space:nowrap">20</td><td>Purpose, media categories, outcomes, techniques, verification and documentation requirements</td></tr>
+<tr><td>Comparison of Sanitization Methods</td><td style="text-align:right;white-space:nowrap">15</td><td>Clear, Purge and Destroy compared, with the limits of each by technology</td></tr>
+<tr><td>Storage Media Classification</td><td style="text-align:right;white-space:nowrap">15</td><td>HDD, SSD and USB records, and the identification commands that fill them</td></tr>
+<tr><td>Method Selection and Justification</td><td style="text-align:right;white-space:nowrap">15</td><td>Six selection criteria and the worked decision logic</td></tr>
+<tr><td>Practical Implementation</td><td style="text-align:right;white-space:nowrap">15</td><td>The nine required steps, with device-specific commands and safety conditions</td></tr>
+<tr><td>Verification and Validation</td><td style="text-align:right;white-space:nowrap">10</td><td>Verification methods, what each shows, and what it cannot show</td></tr>
+<tr><td>Documentation and Reporting</td><td style="text-align:right;white-space:nowrap">10</td><td>Record fields per handbook 5.9 and the report structure</td></tr>
+<tr class="tot"><td>Total</td><td style="text-align:right">100</td><td>Every criterion above has a named section in this page.</td></tr>
+</table>
+<h3 class="crit">Understanding of NIST SP 800-88 <em>20 marks</em></h3>
+<p>The activity works from NIST Special Publication 800-88 Revision 1, <i>Guidelines for Media Sanitization</i>, published December 2014, which supersedes the 2006 edition. The revision used must be stated in the report, and it is stated here: Revision 1.</p>
+<p>The standard defines media sanitization as a process that renders access to target data on the media infeasible for a given level of effort. That phrase carries the whole logic of the activity. Sanitization is not "delete the files"; it is a decision about how much effort an attacker should have to spend, matched to the confidentiality of the data and to what will happen to the device next.</p>
+<table>
+<tr><th>Concept</th><th>What the standard requires</th><th>Consequence for this activity</th></tr>
+<tr><td>Purpose</td><td>Protect the confidentiality of information when media is reused, transferred, or disposed of</td><td>The decision is driven by data classification, not by convenience</td></tr>
+<tr><td>Media categories</td><td>Sanitization depends on the storage technology: magnetic, flash, optical, and volatile memory behave differently</td><td>A method that is adequate for one technology can be unsound for another</td></tr>
+<tr><td>Sanitization outcomes</td><td>Clear, Purge and Destroy, in increasing order of assurance</td><td>The outcome is chosen, then the technique that achieves it is selected</td></tr>
+<tr><td>Techniques</td><td>Overwriting, block erase, cryptographic erase, degauss, and physical destruction, each with supported media</td><td>The technique must be supported by the device, not merely available in a tool</td></tr>
+<tr><td>Verification</td><td>The result must be verified, and the limitation of the verification method recorded</td><td>A completion message is evidence of a command, not of sanitization</td></tr>
+<tr><td>Validation and documentation</td><td>Methods are validated before use and every sanitization is recorded</td><td>The record in 5.9 of the handbook, and the certificate template in the standard's appendix, exist for this reason</td></tr>
+</table>
+<p class="small">The standard also provides a sample certificate of sanitization, which is the model for the record required by handbook 5.9. Using the standard's own record fields is itself part of demonstrating understanding.</p>
+
+<h3 class="crit">Comparison of Sanitization Methods <em>15 marks</em></h3>
+<table>
+<tr><th>Method</th><th>Description</th><th>Intended outcome</th><th>Typical application</th><th>Limitations</th></tr>
+<tr><td><b>Clear</b></td><td>Logical sanitization using supported techniques such as overwriting or a device secure-erase command, through the standard interface</td><td>Prevents recovery through standard interfaces and simple, non-invasive techniques</td><td>Media intended for reuse inside the same organization, at the same classification</td><td>Does not address remapped or spare sectors on flash, or areas the device does not expose; not sufficient for media leaving the organization with high-sensitivity data</td></tr>
+<tr><td><b>Purge</b></td><td>More robust techniques: block erase, cryptographic erase, degauss, or a manufacturer-supported purge command</td><td>Makes recovery infeasible even with state-of-the-art laboratory techniques</td><td>Higher-sensitivity data, or media leaving the organization's control</td><td>Depends on device support and on the encryption implementation being sound; degauss applies only to magnetic media and destroys the device</td></tr>
+<tr><td><b>Destroy</b></td><td>Physical destruction: shredding, disintegration, incineration, or destruction of the storage chips</td><td>Prevents future use and any data recovery</td><td>Media that cannot be safely reused, or that failed purge verification</td><td>Irreversible; requires institutional safety procedures and a destruction record; a device destroyed without verification leaves no evidence of success</td></tr>
+</table>
+<h4>Why the technology changes the answer</h4>
+<ul>
+<li><b>Magnetic HDD.</b> Overwriting the addressable sectors is meaningful because the drive writes where it is told. Residual magnetic remanence is the historical concern, which is why a single verified overwrite is accepted for Clear while Purge uses secure erase or degauss.</li>
+<li><b>Flash (SSD, USB, memory cards).</b> Wear levelling means the controller, not the operating system, decides which physical cells receive a write. Overwriting through the interface therefore cannot be shown to have reached every cell. Spare area, over-provisioning and bad-block remapping hold data the host cannot address. The sound options are the device's own sanitize or secure-erase command, cryptographic erase, or destruction.</li>
+<li><b>Optical and tape.</b> Generally cannot be reliably cleared in place, and the standard treats destruction as the practical answer.</li>
+<li><b>Devices with embedded storage.</b> Multifunction printers, network equipment and mobile devices hold data in storage the user never sees, which is why they are sanitized as devices rather than as disks.</li>
+</ul>
+
+<h3 class="crit">Storage Media Classification <em>15 marks</em></h3>
+<p>At least three media types are required: HDD, SSD and USB flash drive. Each device is identified from its own reported information, not from its label, and the classification is recorded before any method is chosen.</p>
+<table>
+<tr><th>Field</th><th>HDD</th><th>SSD</th><th>USB flash drive</th></tr>
+<tr><td>Manufacturer and model</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Capacity</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Interface</td><td>SATA or SAS</td><td>NVMe or SATA</td><td>USB</td></tr>
+<tr><td>Media technology</td><td>Magnetic rotating platter</td><td>NAND flash with controller</td><td>NAND flash with controller</td></tr>
+<tr><td>Data sensitivity scenario</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>e.g. internal documents, moderate</span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Intended disposition</td><td>Reuse / transfer / dispose</td><td>Reuse / transfer / dispose</td><td>Reuse / transfer / dispose</td></tr>
+<tr><td>Proposed method</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+</table>
+<pre><b># device identification used to fill the table</b>
+lsblk -d -o NAME,MODEL,SERIAL,SIZE,ROTA
+sudo smartctl -i /dev/sdb          <b># model, serial, rotation rate</b>
+sudo nvme id-ctrl /dev/nvme0       <b># NVMe model and sanitize support</b>
+sudo hdparm -I /dev/sdb            <b># ATA security feature set and frozen state</b></pre>
+
+<h3 class="crit">Method Selection and Justification <em>15 marks</em></h3>
+<p>Selection is a decision, not a preference, and it is documented against six criteria:</p>
+<table>
+<tr><th>Criterion</th><th>Question asked</th><th>Effect on the decision</th></tr>
+<tr><td>Data sensitivity</td><td>How damaging is disclosure, and what classification applies?</td><td>Raises the required outcome from Clear towards Purge or Destroy</td></tr>
+<tr><td>Storage technology</td><td>Magnetic, flash, optical, or embedded?</td><td>Rules out techniques the technology cannot support soundly</td></tr>
+<tr><td>Intended reuse</td><td>Reused internally, transferred outside, or disposed of?</td><td>Media leaving the organization's control needs the higher outcome</td></tr>
+<tr><td>Applicable techniques</td><td>Which techniques does the device actually support?</td><td>A method the device does not support is not a method</td></tr>
+<tr><td>Manufacturer support</td><td>Is there a documented, supported command or utility?</td><td>An unsupported workaround cannot be relied on</td></tr>
+<tr><td>Verification capability</td><td>Can the result be verified, and how?</td><td>An unverifiable method is a claim, not a result</td></tr>
+</table>
+<h4>Worked decision logic</h4>
+<table>
+<tr><th>Situation</th><th>Outcome</th><th>Reasoning</th></tr>
+<tr><td>High-sensitivity data, media leaving the organization</td><td>Destroy</td><td>No verification of a logical method can match physical destruction when the device leaves control</td></tr>
+<tr><td>Low sensitivity, internal reuse, magnetic HDD</td><td>Clear</td><td>Overwrite or secure erase is proportionate and verifiable</td></tr>
+<tr><td>Moderate sensitivity, internal reuse, magnetic HDD</td><td>Clear, or Purge where policy requires</td><td>The standard permits Clear; organizational policy may set a higher floor</td></tr>
+<tr><td>Any sensitivity, SSD or USB flash leaving control</td><td>Purge by cryptographic erase or block erase, or Destroy</td><td>Overwriting cannot be shown to reach spare and remapped cells</td></tr>
+<tr><td>Optical or tape media</td><td>Destroy</td><td>No reliable in-place clearing</td></tr>
+</table>
+<div class="fill"><b>Fill</b>your justification for each of the three devices: the outcome chosen, the technique, the criteria that drove it, and the source in the standard or the manufacturer documentation that supports the technique. The NIST 800-88 decision helper in the Live Lab below reproduces this logic and can be used to check your reasoning before you write it.</div>
+
+<h3 class="crit">Practical Implementation <em>15 marks</em></h3>
+<p>The nine steps of handbook 5.6 Task 5, with the commands that carry them out. The safety requirement is part of the procedure, not a footnote: only instructor-approved test media, never personal, production or evidence-bearing devices, and physical destruction only under institutional safety procedures.</p>
+<table>
+<tr><th>Step</th><th>Action</th><th>Command or record</th></tr>
+<tr><td>1</td><td>Identify the storage device</td><td><code>lsblk -d -o NAME,MODEL,SERIAL,SIZE,ROTA</code> and <code>smartctl -i</code></td></tr>
+<tr><td>2</td><td>Record technical information</td><td>Model, serial, capacity, interface, firmware version</td></tr>
+<tr><td>3</td><td>Confirm no data must be retained</td><td>Written confirmation from the instructor or owner, recorded before execution</td></tr>
+<tr><td>4</td><td>Document initial device condition</td><td>SMART health, partition table, free-space check</td></tr>
+<tr><td>5</td><td>Select the technique</td><td>The decision above, with its justification</td></tr>
+<tr><td>6</td><td>Execute the sanitization</td><td>Commands below, matched to the device type</td></tr>
+<tr><td>7</td><td>Record tool, configuration and execution details</td><td>Command, options, start and end time in UTC, exit status</td></tr>
+<tr><td>8</td><td>Capture screenshots and logs</td><td>Figure 4.1 onwards, each captioned with the step it proves</td></tr>
+<tr><td>9</td><td>Document warnings and errors</td><td>Any message, including the ones that did not stop the command</td></tr>
+</table>
+<pre><b># magnetic HDD: ATA secure erase (check the drive is not frozen first)</b>
+sudo hdparm -I /dev/sdb | grep -A2 "Security:"
+sudo hdparm --user-master u --security-set-pass p /dev/sdb
+sudo hdparm --user-master u --security-erase p /dev/sdb
+
+<b># NVMe SSD: sanitize with cryptographic erase</b>
+sudo nvme id-ctrl /dev/nvme0 | grep -i san
+sudo nvme sanitize /dev/nvme0 -a 2
+sudo nvme sanitize-log /dev/nvme0
+
+<b># SATA SSD: block erase where the device supports it, else crypto erase or destroy</b>
+sudo hdparm --user-master u --security-set-pass p /dev/sdb
+sudo hdparm --user-master u --security-erase-enhanced p /dev/sdb
+
+<b># discard is not sanitization: it only tells the controller which blocks are free</b>
+sudo blkdiscard -f /dev/sdb</pre>
+<div class="note">If a drive reports its security state as frozen, a suspend and resume cycle usually clears it. If a device does not support sanitize or secure erase, the correct conclusion is that the logical method is unavailable, and the decision moves to destruction. Recording that is a better result than running a command that appears to succeed.</div>
+<div class="fill"><b>Fill</b>Figure 4.1 to Figure 4.n: device identification, initial condition, command execution, completion status. This is the evidence the 15 implementation marks depend on.</div>
+
+<h3 class="crit">Verification and Validation <em>10 marks</em></h3>
+<p>The standard is explicit that a successful command is not proof. Verification asks what was actually checked, and what the check cannot see.</p>
+<table>
+<tr><th>Verification method</th><th>What it shows</th><th>What it does not show</th></tr>
+<tr><td>Tool-reported completion status</td><td>The command ran and the device acknowledged it</td><td>That every cell was affected</td></tr>
+<tr><td>Device-level log, such as the NVMe sanitize log</td><td>The device reports the sanitize operation completed without error</td><td>Independent confirmation of the result</td></tr>
+<tr><td>Read-back attempt after sanitization</td><td>That previously known content is no longer readable through the interface</td><td>Content in spare, remapped or over-provisioned areas</td></tr>
+<tr><td>Sampling of the addressable space</td><td>No readable data in the sampled regions</td><td>Anything outside the sample</td></tr>
+<tr><td>SMART and device health records</td><td>The device state after the operation</td><td>Anything about the data</td></tr>
+</table>
+<p>For a controlled exercise with test media, the honest verification statement is: the command completed, the device log reports success, a read-back of the addressable space returned no readable data, and the method's limitations for this technology are as stated. Anything stronger than that requires laboratory recovery attempts, which are outside the scope of the activity.</p>
+<div class="fill"><b>Fill</b>your verification results per device, with the exact check performed, its output, and the limitation you are stating alongside it.</div>
+
+<h3 class="crit">Documentation and Reporting <em>10 marks</em></h3>
+<p>The sanitization record uses the fields required by handbook 5.9, which mirror the certificate of sanitization in the standard's appendix.</p>
+<table>
+<tr><th>Record field</th><th>Entry</th></tr>
+<tr><td>Record ID</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Device manufacturer</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Device model</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Serial number</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Media type</td><td>HDD / SSD / USB</td></tr>
+<tr><td>Storage capacity</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Data classification</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Sanitization method</td><td>Clear / Purge / Destroy</td></tr>
+<tr><td>Technique used</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>e.g. ATA secure erase, NVMe crypto erase</span></td></tr>
+<tr><td>Tool or equipment</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Date and time</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>UTC</span></td></tr>
+<tr><td>Operator</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Verification method</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b></span></td></tr>
+<tr><td>Verification result</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>with supporting evidence</span></td></tr>
+<tr><td>Final disposition</td><td>Reuse / Recycle / Destroy</td></tr>
+<tr><td>Approval</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>instructor or responsible authority</span></td></tr>
+</table>
+<p>The report follows the activity's expected outputs and runs to 8 to 12 pages excluding appendices: technical review of the standard, comparison of the three outcomes, media classification matrix, method selection and justification, implementation procedure, screenshots and logs, verification results, the completed record, and the final report.</p>
+<table>
+<tr><th>Output</th><th>Location</th></tr>
+<tr><td>Technical report, 8 to 12 pages</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>PDF link</span></td></tr>
+<tr><td>Completed sanitization record</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>link or appendix</span></td></tr>
+<tr><td>Screenshots and technical logs</td><td><span class="fill" style="display:inline-block;margin:0"><b>Fill</b>appendix reference</span></td></tr>
+</table>
+
+<h3 class="crit">Actual findings, assumptions and recommendations <em>handbook 1.4</em></h3>
+<div class="fwrap">
+<div class="far f"><h4>Actual findings (verified)</h4><ul>
+<li>The applicable standard is NIST SP 800-88 Revision 1, December 2014, superseding the 2006 edition.</li>
+<li>Sanitization outcomes are Clear, Purge and Destroy, and the choice depends on data classification, media technology and intended disposition.</li>
+<li>Overwriting through the host interface cannot be relied on for flash media because of wear levelling, over-provisioning and remapped blocks.</li>
+<li>A device that does not support a sanitize or secure-erase command cannot be logically purged; destruction is the remaining option.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>the observed results from your own exercise, each tied to a figure, log line or record field</p></div>
+<div class="far a"><h4>Assumptions</h4><ul>
+<li>That the test media used were approved by the instructor and contained no data requiring retention.</li>
+<li>That the manufacturer's documented command set matches the firmware installed on each device.</li>
+<li>That a read-back returning no readable data is adequate verification for the exercise's purpose, with its limitation stated.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own assumptions, including anything about the devices you used</p></div>
+<div class="far r"><h4>Recommendations</h4><ul>
+<li>Maintain a sanitization register at organizational level, not per project, so every device disposition is traceable.</li>
+<li>Verify before reuse, and treat a failed verification as a destruction decision rather than a retry loop.</li>
+<li>Record the limitation of the verification method in the record itself, so the record does not overstate the assurance.</li>
+<li>Prefer cryptographic erase where the device supports it: it is fast, verifiable, and survives the media being reused.</li>
+</ul><p class="fill" style="margin-bottom:0"><b>Fill</b>your own recommendations from the exercise</p></div>
+</div>
+
+<h4>Expected outputs (handbook 5.7)</h4>
+<table>
+<tr><th>Required output</th><th>Status</th></tr>
+<tr><td>NIST SP 800-88 technical review</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Comparison of Clear, Purge and Destroy</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Storage media classification matrix</td><td><span class="st p">Structure ready, device data to add</span></td></tr>
+<tr><td>Sanitization method selection and justification</td><td><span class="st p">Structure ready, your justification to add</span></td></tr>
+<tr><td>Practical implementation procedure</td><td><span class="st c">Covered</span></td></tr>
+<tr><td>Screenshots and technical logs</td><td><span class="st p">To capture</span></td></tr>
+<tr><td>Verification and validation results</td><td><span class="st p">To add from your exercise</span></td></tr>
+<tr><td>Completed Media Sanitization Certificate/Record</td><td><span class="st p">Structure ready, fields to complete</span></td></tr>
+<tr><td>Final technical report</td><td><span class="st p">To attach</span></td></tr>
+</table>
 </section>
 
 <section id="lab" class="rv">
@@ -136,11 +878,74 @@ footer{text-align:center;color:var(--m);padding:40px 20px;border-top:1px solid v
 <div class="note">Simplified teaching aid. Always follow the full standard and your organization's policy.</div></div>
 </div>
 </section>
-
 <section id="method" class="rv">
 <h2>Methodology</h2>
 <div class="flow"><div>Identify</div><i>→</i><div>Preserve</div><i>→</i><div>Acquire + hash</div><i>→</i><div>Examine</div><i>→</i><div>Analyze</div><i>→</i><div>Report</div></div>
 <div class="grid"><div class="card"><h3>Integrity</h3><p>Hash before and after. Work on copies. Write blockers for physical media.</p></div><div class="card"><h3>Legality</h3><p>Only authorized data and systems. No unauthorized access.</p></div><div class="card"><h3>Clarity</h3><p>Findings, assumptions and recommendations are labeled separately.</p></div></div>
+</section>
+<section id="refs" class="rv">
+<h2>References</h2>
+<p class="lead">Standards, frameworks and official documentation used across the four activities.</p>
+<ol class="refs">
+<li>National Institute of Standards and Technology. <i>Workforce Framework for Cybersecurity (NICE Framework)</i>. NIST Special Publication 800-181 Revision 1, November 2020. https://doi.org/10.6028/NIST.SP.800-181r1</li>
+<li>NICE Framework work role categories, work roles, Task, Knowledge and Skill statements, and competency areas, as published by NIST and NICCS. https://niccs.cisa.gov/workforce-development/nice-framework (accessed 5 December 2026)</li>
+<li>National Institute of Standards and Technology. <i>Guidelines for Media Sanitization</i>. NIST Special Publication 800-88 Revision 1, December 2014. https://doi.org/10.6028/NIST.SP.800-88r1</li>
+<li>National Institute of Standards and Technology. <i>Guide to Integrating Forensic Techniques into Incident Response</i>. NIST Special Publication 800-86. https://csrc.nist.gov/pubs/sp/800/86/final</li>
+<li>International Organization for Standardization. <i>ISO/IEC 27037:2012, Guidelines for identification, collection, acquisition and preservation of digital evidence</i>.</li>
+<li>Internet Engineering Task Force. <i>RFC 3227, Guidelines for Evidence Collection and Archiving</i>, 2002. https://datatracker.ietf.org/doc/html/rfc3227</li>
+<li>Association of Chief Police Officers. <i>Good Practice Guide for Digital Evidence</i>, version 5, 2012.</li>
+<li>The Sleuth Kit and Autopsy. https://www.sleuthkit.org/ and https://www.autopsy.com/</li>
+<li>Volatility Foundation, memory forensics framework. https://volatilityfoundation.org/</li>
+<li>Wireshark network protocol analyzer. https://www.wireshark.org/</li>
+<li>SANS Institute, SIFT Workstation. https://www.sans.org/tools/sift-workstation/</li>
+<li>Digital Forensics Student Activity Handbook, Cybersecurity Undergraduate Program, Faculty of Artificial Intelligence, Cybersecurity Department. Sections 1.4, 2.8, 3.8, 4.9, 5.8 and 8.</li>
+</ol>
+</section>
+
+<section id="todo" class="rv">
+<h2>Before you submit</h2>
+<div class="note">Working list. Delete this whole section before you submit the page, and do not leave any "Fill" block on the page when it goes to the doctor.</div>
+<h4>Every activity</h4>
+<ul class="tick">
+<li>Student ID, instructor and submission date on the cover</li>
+<li>Team member names and IDs at the head of the activity</li>
+<li>Report PDF and slide deck attached and linked</li>
+<li>Figures captured and captioned, each naming the step it proves</li>
+</ul>
+<h4>Activity 1, NICE workforce</h4>
+<ul class="tick">
+<li>Components version and access date</li>
+<li>Work role IDs for the three roles, plus the role you rejected and why</li>
+<li>At least three Task, three Knowledge and three Skill statements per role, verbatim with IDs</li>
+<li>Ranked entry-level competencies, lab-dependent skills, integrity and admissibility competencies</li>
+<li>Training and certification plan with a stated gap for each item</li>
+</ul>
+<h4>Activity 2, Laboratory instruction</h4>
+<ul class="tick">
+<li>Topic selected, and the scenario confirmed or replaced with your own</li>
+<li>Case identifier and dataset details</li>
+<li>Tool version numbers from the laboratory host</li>
+<li>Environment screenshots: host, write blocker, case folder tree</li>
+<li>Command log and the actual versus expected results table, filled from your run</li>
+<li>Peer validation record and the revision you made in response</li>
+</ul>
+<h4>Activity 3, Investigation</h4>
+<ul class="tick">
+<li>At least four real sources with URL, access date, preserved copy and hash</li>
+<li>Reliability rating for every source, and the conflicts between them</li>
+<li>Custodian and availability recorded for each evidence source</li>
+<li>The eight acquisition fields per evidence item, and chain of custody entries for what you collected</li>
+<li>Timeline T1 to T4 with source IDs and confidence, and the uncertainties stated</li>
+<li>Your assessment of each of the four hypotheses, with the decisive missing artefact named</li>
+</ul>
+<h4>Activity 4, Sanitization</h4>
+<ul class="tick">
+<li>Device identification data for HDD, SSD and USB</li>
+<li>Justification per device, citing the standard or the manufacturer documentation</li>
+<li>Screenshots: identification, initial condition, execution, completion status</li>
+<li>Verification results per device, with the limitation of the method stated</li>
+<li>Completed sanitization record, including approval</li>
+</ul>
 </section>
 
 <section id="contact" class="rv">
@@ -149,7 +954,6 @@ footer{text-align:center;color:var(--m);padding:40px 20px;border-top:1px solid v
 <a class="btn" href="https://github.com/yousefkamel190" target="_blank" rel="noopener">GitHub</a>
 </section>
 <footer>© 2026 Yousef Kamel · Cybersecurity, Digital Forensics</footer>
-
 <script>
 const $=s=>document.querySelector(s);
 // typing terminal
@@ -159,6 +963,8 @@ const lines=[["$ ","hash --verify evidence.img"],["","sha256: 9f2c…a41e  MATCH
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#p'+b.dataset.t).classList.add('on')});
 // reveal
 const io=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('in')),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+/* guarantee every section is visible even without scrolling or intersection */
+setTimeout(()=>document.querySelectorAll('.rv').forEach(x=>x.classList.add('in')),400);
 // hashing
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const dg=(a,d)=>crypto.subtle.digest(a,d).then(hex);
@@ -189,4 +995,5 @@ else if(m==='opt'){r='Destroy';w='Optical and tape media generally cannot be rel
 else{r=(s==='mod'&&l==='n')?'Clear (Purge if policy requires)':'Purge';w='Use a supported secure erase or degauss method for magnetic media, then verify.'}
 $('#sout').innerHTML=`<b style="color:var(--a)">${r}</b><br>${w}<br><span style="color:var(--m)">Then: verify, record the method, tool, operator and date in the sanitization log.</span>`}
 ['s1','s2','s3'].forEach(i=>$('#'+i).onchange=san);san();
-</script></body></html>
+</script>
+</body></html>
