@@ -1,0 +1,103 @@
+host: Linux 7.3.4 x86_64   user: sandbox   kernel date: 2026-12-09T04:35:17Z
+note: losetup/mount unavailable in this environment (no CAP_SYS_ADMIN); images are worked offline
+
+================ HDD class -> hdd.img (64 MiB) ================
+### [hdd] 2026-12-09T04:35:17Z
+created  hdd.img  67108864 bytes  (sparse image file)
+formatted ext4 label=HDD
+hdd.img: LABEL="HDD" UUID="10233e8c-3d57-4270-8505-73967b2a679b" BLOCK_SIZE="4096" TYPE="ext4"
+  Filesystem UUID:          10233e8c-3d57-4270-8505-73967b2a679b
+  Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+  Block count:              16384
+  Block size:               4096
+  content file hdd_content.bin 33554432 bytes sha256=5067c74370f0fa6c6b5a33a8a00b533190374401683868c7f43324bba8b24d7a
+  placed 2 files in /evidence on the filesystem (debugfs, no mount)
+  debugfs ls /evidence:
+         12   40755 (2)      0      0    4096  9-Dec-2026 06:35 .
+          2   40755 (2)      0      0    4096  9-Dec-2026 06:35 ..
+         13  100644 (1)      0      0   33554432  9-Dec-2026 06:35 incident_clip.mp4
+         14  100644 (1)      0      0   33554432  9-Dec-2026 06:35 cms_export.csv
+    
+  pre-sanitization: sha256=a0ab7dd194191f0ef4262fe5aed8c0f7cbcb0cba845406abfe7ab29994f335ef
+  pre-sanitization: marker occurrences in image = 681936
+  method: overwrite (dd from /dev/urandom), 2 pass(es), then fsync
+    pass 1 complete: 67108864 bytes written, 2026-12-09T04:35:17Z
+    pass 2 complete: 67108864 bytes written, 2026-12-09T04:35:18Z
+  elapsed: 0.445 s  rate: 143.8 MiB/s
+  post-sanitization: sha256=be2c48c99d36dfd1e07fbdd3f24b6415d298c584a505d1fbd9809fcd490b712e
+  post-sanitization: marker occurrences in image = 0
+  post-sanitization: ext4 superblock magic at offset 1080 = 428b
+  post-sanitization: blkid -> no filesystem signature found
+  post-sanitization: Shannon entropy of the image = 8.0000 bits/byte over 67108864 bytes
+  read-back verification: content not recoverable by the same means it was written (debugfs):
+    debugfs 1.46.5 (30-Dec-2021)
+    debugfs: Bad magic number in super-block while trying to open hdd.img
+    ls: Filesystem not open
+
+================ SSD class -> ssd.img (64 MiB) ================
+### [ssd] 2026-12-09T04:35:21Z
+created  ssd.img  67108864 bytes  (sparse image file)
+formatted ext4 label=SSD
+ssd.img: LABEL="SSD" UUID="fdc23099-73c2-4c71-82bb-5c844d421bd0" BLOCK_SIZE="4096" TYPE="ext4"
+  Filesystem UUID:          fdc23099-73c2-4c71-82bb-5c844d421bd0
+  Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+  Block count:              16384
+  Block size:               4096
+  content file ssd_content.bin 33554432 bytes sha256=5067c74370f0fa6c6b5a33a8a00b533190374401683868c7f43324bba8b24d7a
+  placed 2 files in /evidence on the filesystem (debugfs, no mount)
+  debugfs ls /evidence:
+         12   40755 (2)      0      0    4096  9-Dec-2026 06:35 .
+          2   40755 (2)      0      0    4096  9-Dec-2026 06:35 ..
+         13  100644 (1)      0      0   33554432  9-Dec-2026 06:35 incident_clip.mp4
+         14  100644 (1)      0      0   33554432  9-Dec-2026 06:35 cms_export.csv
+    
+  pre-sanitization: sha256=a45acc250920c3d9a95fb0bf393d8a014261bb3aba0fd35d941b04cf7bb5d38f
+  pre-sanitization: marker occurrences in image = 681936
+  method: overwrite (dd from /dev/urandom), 2 pass(es), then fsync
+    pass 1 complete: 67108864 bytes written, 2026-12-09T04:35:21Z
+    pass 2 complete: 67108864 bytes written, 2026-12-09T04:35:22Z
+  elapsed: 0.458 s  rate: 139.8 MiB/s
+  post-sanitization: sha256=c43850709979b2227498e658c0f96edd21c7f81597298510d3c159621083f98b
+  post-sanitization: marker occurrences in image = 0
+  post-sanitization: ext4 superblock magic at offset 1080 = a0bd
+  post-sanitization: blkid -> no filesystem signature found
+  post-sanitization: Shannon entropy of the image = 8.0000 bits/byte over 67108864 bytes
+  read-back verification: content not recoverable by the same means it was written (debugfs):
+    debugfs 1.46.5 (30-Dec-2021)
+    debugfs: Bad magic number in super-block while trying to open ssd.img
+    ls: Filesystem not open
+
+================ USB class -> usb.img (32 MiB) ================
+### [usb] 2026-12-09T04:35:25Z
+created  usb.img  33554432 bytes  (sparse image file)
+formatted ext4 label=USB
+usb.img: LABEL="USB" UUID="f2760320-1741-438c-b962-b594904dff7b" BLOCK_SIZE="4096" TYPE="ext4"
+  Filesystem UUID:          f2760320-1741-438c-b962-b594904dff7b
+  Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+  Block count:              8192
+  Block size:               4096
+  content file usb_content.bin 16777216 bytes sha256=11a8adf5b060ed562018020f2c7538af4325224baf39852d28ea0bbf40277c11
+  placed 2 files in /evidence on the filesystem (debugfs, no mount)
+  debugfs ls /evidence:
+         12   40755 (2)      0      0    4096  9-Dec-2026 06:35 .
+          2   40755 (2)      0      0    4096  9-Dec-2026 06:35 ..
+         13  100644 (1)      0      0   16777216  9-Dec-2026 06:35 incident_clip.mp4
+         14  100644 (1)      0      0   16777216  9-Dec-2026 06:35 cms_export.csv
+    
+  pre-sanitization: sha256=3ee3cb4229be8ca7b1cf953d56496a8c98feca5f9eddb716a21b35d185ca0699
+  pre-sanitization: marker occurrences in image = 316344
+  method: overwrite (dd from /dev/urandom), 2 pass(es), then fsync
+    pass 1 complete: 33554432 bytes written, 2026-12-09T04:35:25Z
+    pass 2 complete: 33554432 bytes written, 2026-12-09T04:35:25Z
+  elapsed: 0.222 s  rate: 144.0 MiB/s
+  post-sanitization: sha256=ab53e6c566465b6ca4349ad0eafa7ab953a8f4fa1fd54034ac280ef50d541036
+  post-sanitization: marker occurrences in image = 0
+  post-sanitization: ext4 superblock magic at offset 1080 = 3c1e
+  post-sanitization: blkid -> no filesystem signature found
+  post-sanitization: Shannon entropy of the image = 8.0000 bits/byte over 33554432 bytes
+  read-back verification: content not recoverable by the same means it was written (debugfs):
+    debugfs 1.46.5 (30-Dec-2021)
+    debugfs: Bad magic number in super-block while trying to open usb.img
+    ls: Filesystem not open
+
+run complete 2026-12-09T04:35:26Z
