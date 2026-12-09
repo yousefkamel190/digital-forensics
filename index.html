@@ -241,7 +241,7 @@ code{background:#05080c;border:1px solid var(--b);border-radius:5px;padding:1px 
 <section id="a2" class="act rv">
 <span class="tag">Project 02</span>
 <h2>Imaging and examining a seized USB stick</h2>
-<p class="lead">A repeatable laboratory procedure for a removable-media case, written so a second examiner can run it without help, and executed end to end on an approved image with hash verification at every stage.</p>
+<p class="lead">A repeatable laboratory procedure for a removable-media case, written so an independent reviewer can run it without help, and executed end to end on an approved image with hash verification at every stage.</p>
 <div class="meta"><span>Case DF-2026-01</span><span>Disk and file system forensics</span><span>FTK Imager · The Sleuth Kit · Autopsy</span><span>Ext4 on a 64 MiB image</span><span>Guide · evidence appendix</span></div>
 
 <h3>The case</h3>
@@ -277,7 +277,7 @@ code{background:#05080c;border:1px solid var(--b);border-radius:5px;padding:1px 
 <tr><td>Write protection</td><td>Hardware write blocker for physical devices; for image files, work only on a copy and mount read-only</td><td>Prevents alteration of the source, which is the first ACPO principle</td></tr>
 <tr><td>Evidence store</td><td>Separate volume, write-once or versioned, access restricted to the team</td><td>Preserves the acquired image and its hash record unaltered</td></tr>
 <tr><td>Working copy</td><td>Second copy used for examination; the acquired image is never opened directly</td><td>A corrupted working copy does not cost the evidence</td></tr>
-<tr><td>Case folder layout</td><td><code>case/</code> with <code>01-acquisition</code>, <code>02-hashes</code>, <code>03-examination</code>, <code>04-output</code>, <code>05-report</code></td><td>Makes the record navigable by a second examiner</td></tr>
+<tr><td>Case folder layout</td><td><code>case/</code> with <code>01-acquisition</code>, <code>02-hashes</code>, <code>03-examination</code>, <code>04-output</code>, <code>05-report</code></td><td>Makes the record navigable by an independent reviewer</td></tr>
 <tr><td>Documentation</td><td>Command log written as the work happens, with timestamps in UTC</td><td>Reproducibility and a defensible record</td></tr>
 </table>
 
@@ -387,7 +387,7 @@ tsk_recover -o 2048 DF-2026-01.dd recovered/   <b># recover deleted entries</b><
 <tr><td>Recovered files empty or truncated</td><td>Fragmented or overwritten clusters</td><td>Report as partial recovery; do not present a fragment as a complete file</td></tr>
 </table>
 <p>Repeatability rests on two checks, and one of them is still open. Version 1.0 of the guide was issued to a second team with a written test protocol on 8 December 2026, and their run is the part of the guide that has not been done; the table below is what it has to record.</p>
-<p>The other check was done before issue. Version 1.1 was given to a second examiner who had not seen it, for a cold document review on 9 December 2026. That review produced twenty-eight findings, twenty-seven from the cold reading of the text and one more from a second pass of the run's screenshots against it, and every one of the twenty-eight changed the guide. Section 17 of the guide names each finding, the change it produced and whether it is closed.</p>
+<p>The other check was done before issue. Version 1.1 was given to an independent reviewer who had not seen it, for a cold document review on 9 December 2026. That review produced twenty-eight findings, twenty-seven from the cold reading of the text and one more from a second pass of the run's screenshots against it, and every one of the twenty-eight changed the guide. Section 17 of the guide names each finding, the change it produced and whether it is closed.</p>
 <p>Six of the twenty-eight leave a gap no edit can close, because the gap is in the run or the record rather than the writing. They are open in the guide itself, each with what would close it: Shots 1 and 6, the open bag and the closed acquisition window, which cannot be recreated after the fact; the six ground-truth hashes that were never taken before the device was sealed; the origin of the 93 deleted entries, of which the record accounts for two; the software write flag in step B1, which is not a write blocker; the event types behind the six results in Shot 13, which the capture does not show; and the FTK Imager 8.3.1 user guide, which Exterro has not published, so the labels are checked against the tool's own screens instead. The guide is not claimed to be free of open issues.</p>
 <table>
 <tr><th>Item</th><th>What the validating team records</th></tr>
